@@ -82,6 +82,14 @@ results/bench_c_vs_rust.csv, docs/C_VS_RUST.md, docs/figures/c_vs_rust.png.
 All outputs verified before timing. No overall winner claimed.
 Fixed on the way: Rust builds embedded a stale git hash (rows re-measured).
 
+## Phase 7: write-up (done except what phase 3 blocks)
+README written. Fresh local clone: setup.sh, all C targets (both kernel sets),
+Rust release build and 26 host tests pass. README TFLM figures re-checked
+against the CSV. Not re-run from the fresh clone: anything on the board.
+
+Next: pick the phase 3 fix, then live latency, 5-minute stability, GIF.
+The board currently holds the Rust firmware.
+
 ## Waiting for you
 1. Person model desktop check: approve installing an older interpreter
    (e.g. tflite-runtime 2.14.0) into host/.venv. Gate 2 is not complete without it.
