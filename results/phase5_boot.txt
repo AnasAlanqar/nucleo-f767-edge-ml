@@ -1,0 +1,3 @@
+=== BOOT rust ===
+sysclk_hz=216000000 dwt_cycles_per_timer_s=215941118
+die_temp_c=37.2 rng=DC4B4DA5 git=a30c38ce

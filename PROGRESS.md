@@ -67,6 +67,16 @@ Options:
 3. Keep DMA, move the ring to non-cacheable SRAM and re-test (cheap, but does
    not remove the suspected race).
 
+## Phase 5: Rust (Embassy) firmware (gate passed, button not pressed)
+- results/protocol_rust.csv: 12/12 checks, 500/500 pings at 921600.
+- results/phase5_boot.txt: 216 MHz, DWT 215941118 cycles per timer second.
+- No Ethernet: status data is served over serial (STATUS message).
+- Not verified: button task and LEDs (needs you).
+- The cycle count read 2.2 % low when taken right after reset; correct once
+  taken 3 s later. Probably the probe session, not proven.
+- Note for phase 3: this firmware receives by DMA without errors on the same
+  board and cable, using Embassy's ring-buffered UART.
+
 ## Phase 6: C vs Rust (done, gate passed)
 results/bench_c_vs_rust.csv, docs/C_VS_RUST.md, docs/figures/c_vs_rust.png.
 All outputs verified before timing. No overall winner claimed.
