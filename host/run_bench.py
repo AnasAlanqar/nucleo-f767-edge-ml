@@ -45,7 +45,7 @@ def build_and_flash(c, runs, log):
         f"-DENABLE_ICACHE={on[c['icache']]}", f"-DENABLE_DCACHE={on[c['dcache']]}",
         f"-DARENA={c['arena']}", f"-DBENCH_RUNS={runs}"], log)
     sh(["cmake", "--build", build, "--target", f"bench_{c['model']}.elf"], log)
-    sh(["probe-rs", "download", "--chip", CHIP, "--verify",
+    sh(["probe-rs", "download", "--connect-under-reset", "--chip", CHIP, "--verify",
         build / f"bench_{c['model']}.elf"], log)
 
 
@@ -55,7 +55,7 @@ def capture(port, timeout):
         end = time.monotonic() + 1.0
         while time.monotonic() < end:           # drop stale ST-LINK buffer
             ser.read(4096)
-        subprocess.run(["probe-rs", "reset", "--chip", CHIP], check=True)
+        subprocess.run(["probe-rs", "reset", "--connect-under-reset", "--chip", CHIP], check=True)
         lines, pending, started = [], b"", False
         end = time.monotonic() + timeout
         while time.monotonic() < end:

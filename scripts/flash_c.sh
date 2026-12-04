@@ -7,5 +7,5 @@ BUILD=${BUILD_DIR:-$ROOT/firmware-c/build}
 cmake -S "$ROOT/firmware-c" -B "$BUILD" -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE="$ROOT/firmware-c/cmake/arm-none-eabi.cmake" "$@"
 cmake --build "$BUILD" --target "$TARGET.elf"
-probe-rs download --chip STM32F767ZITx --verify "$BUILD/$TARGET.elf"
-probe-rs reset --chip STM32F767ZITx
+probe-rs download --connect-under-reset --chip STM32F767ZITx --verify "$BUILD/$TARGET.elf"
+probe-rs reset --connect-under-reset --chip STM32F767ZITx

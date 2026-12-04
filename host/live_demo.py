@@ -55,7 +55,7 @@ def main():
     counts = dict(sent=0, ok=0, injected=0, failed_injected=0, failed_unexpected=0)
     rows = []
     with serial.Serial(args.port, args.baud, timeout=0.01) as ser:
-        subprocess.run(["probe-rs", "reset", "--chip", CHIP], check=True)
+        subprocess.run(["probe-rs", "reset", "--connect-under-reset", "--chip", CHIP], check=True)
         time.sleep(1.5)
         link = p.Link(ser)
         if link.request(p.PING, b"hello", p.PONG) != b"hello":

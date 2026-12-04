@@ -117,7 +117,7 @@ def main():
                     raise SystemExit("cargo build failed")
                 elf = ROOT / "firmware-rust/target/thumbv7em-none-eabihf/release/kernels"
                 syms = r_syms
-            sh(["probe-rs", "download", "--chip", "STM32F767ZITx", "--verify", elf], log)
+            sh(["probe-rs", "download", "--connect-under-reset", "--chip", "STM32F767ZITx", "--verify", elf], log)
         lines = capture(args.port, 120)
         (logs / f"{name}.txt").write_text("\n".join(lines) + "\n")
         out, times = parse(lines)

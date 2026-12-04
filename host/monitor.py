@@ -44,7 +44,7 @@ def main():
             drain_end = time.monotonic() + 1.0
             while time.monotonic() < drain_end:
                 ser.read(4096)
-            subprocess.run(["probe-rs", "reset", "--chip", CHIP], check=True)
+            subprocess.run(["probe-rs", "reset", "--connect-under-reset", "--chip", CHIP], check=True)
             skipping = True
         start = time.monotonic()
         pending = b""

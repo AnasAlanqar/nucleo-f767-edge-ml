@@ -35,7 +35,7 @@ def main():
         print(f"[{'PASS' if ok else 'FAIL'}] {name} {detail}")
 
     with serial.Serial(args.port, baud, timeout=0.01) as ser:
-        subprocess.run(["probe-rs", "reset", "--chip", CHIP], check=True)
+        subprocess.run(["probe-rs", "reset", "--connect-under-reset", "--chip", CHIP], check=True)
         time.sleep(2.5)
         link = p.Link(ser)
         rng = random.Random(1234)
