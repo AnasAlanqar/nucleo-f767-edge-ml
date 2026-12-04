@@ -97,8 +97,10 @@ int main()
         while (ring_tail != ring_head) {
             uint8_t byte = ring[ring_tail];
             ring_tail = (ring_tail + 1) % kRingSize;
-            if (byte == PROTO_SYNC0 && parser.state == 0) frame_start = bench_now();
             proto_event_t ev = proto_feed(&parser, byte, HAL_GetTick());
+            // State 1: a first sync byte was just accepted, including the one
+            // that ends a timed-out frame.
+            if (byte == PROTO_SYNC0 && parser.state == 1) frame_start = bench_now();
             if (ev == PROTO_BAD_CRC) { stats.crc_errors++; send_error(PROTO_ERR_CRC); }
             if (ev == PROTO_BAD_LENGTH) { stats.length_errors++; send_error(PROTO_ERR_LENGTH); }
             if (ev != PROTO_MESSAGE) continue;
