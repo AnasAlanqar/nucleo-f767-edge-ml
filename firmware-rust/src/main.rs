@@ -175,8 +175,11 @@ async fn main(spawner: Spawner) {
     defmt::assert!((out.as_ptr() as usize) < 0x2002_0000);
     let mut rx = rx.into_ring_buffered(ring);
 
-    let c0 = cortex_m::peripheral::DWT::cycle_count();
+    // Let the probe that reset us detach before measuring.
+    let boot = Instant::now();
+    while boot.elapsed().as_millis() < 3000 {}
     // Busy-wait on purpose: CYCCNT stops while the executor sleeps.
+    let c0 = cortex_m::peripheral::DWT::cycle_count();
     let start = Instant::now();
     while start.elapsed().as_millis() < 1000 {}
     let cycles = cortex_m::peripheral::DWT::cycle_count().wrapping_sub(c0);

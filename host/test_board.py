@@ -36,7 +36,7 @@ def main():
 
     with serial.Serial(args.port, baud, timeout=0.01) as ser:
         subprocess.run(["probe-rs", "reset", "--connect-under-reset", "--chip", CHIP], check=True)
-        time.sleep(2.5)
+        time.sleep(5.5 if args.name == "rust" else 2.5)
         link = p.Link(ser)
         rng = random.Random(1234)
 
