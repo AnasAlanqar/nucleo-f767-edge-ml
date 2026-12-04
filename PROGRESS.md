@@ -57,7 +57,7 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 - results/phase5_boot.txt: 216 MHz, DWT 215941118 cycles per timer second.
 - No Ethernet: status data is served over serial (STATUS message).
 - Button: 3 presses counted (results/phase5_button.txt, host/watch_button.py).
-- Not verified: LED light output (needs your eyes).
+- LED light output: confirmed by you (reported 2026-12-05).
 - The cycle count read 2.2 % low when taken right after reset; correct once
   taken 3 s later. Probably the probe session, not proven.
 - Note for phase 3: this firmware receives by DMA without errors on the same
@@ -87,7 +87,7 @@ pack already on this machine; nothing was downloaded or installed.
    library and compare with that (a weaker, same-codebase check), or leave it
    "not measured".
 3. Optional: webcam version of the GIF.
-4. Say whether the blue LED toggled and green blinked on the Rust firmware.
+4. (done) Rust LEDs confirmed by you.
 5. Ethernet cable (none yet, so status goes over serial).
 6. MIT licence: confirmed.
 7. GitHub publishing: approved; GIF is in.
@@ -98,4 +98,4 @@ Your choice: recorded video now, webcam later if needed. GIF made with
 results/video_demo.csv: 223/223 results, 4.48 FPS.
 
 Published publicly 2026-12-05 with no-reply commit email (old hashes:
-docs/commit-map.txt). C demo LEDs confirmed by you. Open: Rust LEDs; optional webcam run.
+docs/commit-map.txt). C demo LEDs confirmed by you. Rust LEDs confirmed too. Open: optional webcam run.

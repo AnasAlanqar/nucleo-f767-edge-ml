@@ -151,8 +151,8 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
   tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.
 - Ethernet dashboard: not built (no cable); status is served over serial.
-- Rust LED light output: not verified by eye (button presses are logged in
-  `results/phase5_button.txt`).
+- Rust LEDs were checked by eye (not logged); button presses are logged in
+  `results/phase5_button.txt`.
 
 ## Reproduce
 Tools first: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md). Board on its ST-LINK USB.
