@@ -8,8 +8,16 @@
 #include <stdint.h>
 #include "stm32f7xx.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 bool     bench_init(void);   /* false if the counter does not advance */
 uint64_t bench_now(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { uint64_t start; } bench_t;
 

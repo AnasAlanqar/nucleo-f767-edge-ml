@@ -1,0 +1,17 @@
+model,input_index,outputs_int8,interpreter
+sine,0,4,tensorflow 2.21.0
+sine,1,51,tensorflow 2.21.0
+sine,2,92,tensorflow 2.21.0
+sine,3,117,tensorflow 2.21.0
+sine,4,122,tensorflow 2.21.0
+sine,5,109,tensorflow 2.21.0
+sine,6,76,tensorflow 2.21.0
+sine,7,30,tensorflow 2.21.0
+sine,8,-17,tensorflow 2.21.0
+sine,9,-62,tensorflow 2.21.0
+sine,10,-94,tensorflow 2.21.0
+sine,11,-124,tensorflow 2.21.0
+sine,12,-112,tensorflow 2.21.0
+sine,13,-89,tensorflow 2.21.0
+sine,14,-53,tensorflow 2.21.0
+sine,15,-9,tensorflow 2.21.0

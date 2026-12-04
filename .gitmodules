@@ -2,3 +2,8 @@
 	path = firmware-c/third_party/STM32CubeF7
 	url = https://github.com/STMicroelectronics/STM32CubeF7.git
 	shallow = true
+[submodule "firmware-c/third_party/tflite-micro"]
+	path = firmware-c/third_party/tflite-micro
+	url = https://github.com/tensorflow/tflite-micro.git
+	shallow = true
+	ignore = untracked

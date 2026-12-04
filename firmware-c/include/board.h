@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include "stm32f7xx_hal.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define VCP_BAUD 921600U
 
 #define LED_PORT      GPIOB
@@ -19,4 +23,8 @@ void board_init(void);        /* MPU defaults, caches, 216 MHz, GPIO, VCP, DWT *
 void board_banner(const char *app);
 bool button_is_down(void);
 void fatal(const char *what);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

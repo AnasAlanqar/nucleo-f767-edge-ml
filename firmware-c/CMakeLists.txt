@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(nucleo_f767_edge_ml C ASM)
+project(nucleo_f767_edge_ml C CXX ASM)
 
 set(OPT_LEVEL "-O2" CACHE STRING "Optimisation flag (-O2, -Os, ...)")
 option(ENABLE_ICACHE "Enable the I-cache at boot" ON)
@@ -45,3 +45,51 @@ function(add_firmware name)
 endfunction()
 
 add_firmware(bringup src/main_bringup.c)
+
+# --- TensorFlow Lite Micro benchmarks (needs scripts/gen_tflm.sh) ------------
+set(TFLM_KERNELS "cmsis_nn" CACHE STRING "cmsis_nn or reference")
+set(ARENA "dtcm" CACHE STRING "Tensor arena location: dtcm or axi")
+set(BENCH_RUNS "50" CACHE STRING "Timed inferences per configuration")
+set(TFLM ${CMAKE_SOURCE_DIR}/third_party/tflm-gen/${TFLM_KERNELS})
+
+if(EXISTS ${TFLM})
+  file(GLOB_RECURSE TFLM_SRC ${TFLM}/tensorflow/*.cc ${TFLM}/tensorflow/*.c)
+  if(TFLM_KERNELS STREQUAL "cmsis_nn")
+    file(GLOB_RECURSE NN_SRC ${TFLM}/third_party/cmsis_nn/Source/*.c)
+    list(APPEND TFLM_SRC ${NN_SRC})
+  endif()
+  add_library(tflm STATIC EXCLUDE_FROM_ALL ${TFLM_SRC})
+  target_include_directories(tflm PUBLIC ${TFLM} ${TFLM}/third_party/flatbuffers/include
+    ${CUBE}/CMSIS/Include)
+  target_compile_definitions(tflm PUBLIC TF_LITE_STATIC_MEMORY TF_LITE_DISABLE_X86_NEON
+    NDEBUG TF_LITE_STRIP_ERROR_STRINGS)
+  if(TFLM_KERNELS STREQUAL "cmsis_nn")
+    target_compile_definitions(tflm PUBLIC CMSIS_NN)
+    target_include_directories(tflm PUBLIC ${TFLM}/third_party/cmsis_nn
+      ${TFLM}/third_party/cmsis_nn/Include)
+  endif()
+  target_compile_options(tflm PUBLIC ${CPU_FLAGS} ${OPT_LEVEL} -g
+    -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables
+    $<$<COMPILE_LANGUAGE:CXX>:-std=c++17 -fno-rtti -fno-exceptions -fno-threadsafe-statics>)
+
+  set(ASSETS ${CMAKE_BINARY_DIR}/assets)
+  set(PY ${CMAKE_SOURCE_DIR}/../host/.venv/bin/python)
+  set(MODELS ${CMAKE_SOURCE_DIR}/../models)
+  add_custom_command(OUTPUT ${ASSETS}/asset_sine.h ${ASSETS}/asset_person.h
+    COMMAND ${PY} ${MODELS}/make_assets.py ${ASSETS}
+    DEPENDS ${MODELS}/make_assets.py ${MODELS}/person_detect.tflite
+            ${MODELS}/hello_world_int8.tflite)
+  add_custom_target(assets DEPENDS ${ASSETS}/asset_sine.h ${ASSETS}/asset_person.h)
+
+  foreach(model sine person)
+    string(TOUPPER ${model} MODEL_UPPER)
+    add_firmware(bench_${model} src/main_bench.cc)
+    set_target_properties(bench_${model}.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    add_dependencies(bench_${model}.elf assets)
+    target_include_directories(bench_${model}.elf PRIVATE ${ASSETS})
+    target_link_libraries(bench_${model}.elf PRIVATE tflm)
+    target_compile_definitions(bench_${model}.elf PRIVATE MODEL_${MODEL_UPPER}
+      ARENA_AXI=$<STREQUAL:${ARENA},axi> BENCH_RUNS=${BENCH_RUNS}
+      KERNELS_NAME="${TFLM_KERNELS}" OPT_NAME="${OPT_LEVEL}")
+  endforeach()
+endif()
