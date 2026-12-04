@@ -91,3 +91,13 @@ pack already on this machine; nothing was downloaded or installed.
 5. Ethernet cable (none yet, so status goes over serial).
 6. MIT licence: confirmed.
 7. GitHub publishing: approved; push once the GIF is in.
+
+## Paused 2026-12-04: resume here
+1. Record the GIF (flash live first), then check it:
+   `scripts/flash_c.sh live`
+   `host/.venv/bin/python host/live_demo.py --record /tmp/demo.mp4 --log /tmp/demo.csv`
+   `host/.venv/bin/python host/make_gif.py /tmp/demo.mp4`
+2. Add the GIF to README.md (Live demo section) and commit.
+3. Confirm LED colours in the demo (green/red/blue).
+4. Publish to GitHub (approved, nothing pushed yet). Still to decide: public or
+   private, and whether commits keep the Gmail address or the no-reply one.
