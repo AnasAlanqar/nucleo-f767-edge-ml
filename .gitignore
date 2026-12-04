@@ -10,3 +10,4 @@ __pycache__/
 *.map
 firmware-c/third_party/tflm-gen/
 results/bench_build.log
+!bench/vectors/*.bin

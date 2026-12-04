@@ -93,3 +93,32 @@ if(EXISTS ${TFLM})
       KERNELS_NAME="${TFLM_KERNELS}" OPT_NAME="${OPT_LEVEL}")
   endforeach()
 endif()
+
+# --- Phase 6: C kernels ------------------------------------------------------
+option(KERNELS_LTO "Link-time optimisation for the kernels firmware" OFF)
+set(VECTORS ${CMAKE_BINARY_DIR}/vectors/vectors.h)
+add_custom_command(OUTPUT ${VECTORS}
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/vectors
+  COMMAND ${CMAKE_SOURCE_DIR}/../host/.venv/bin/python ${CMAKE_SOURCE_DIR}/../bench/to_header.py ${VECTORS}
+  DEPENDS ${CMAKE_SOURCE_DIR}/../bench/to_header.py)
+add_custom_target(vectors DEPENDS ${VECTORS})
+add_firmware(kernels src/main_kernels.c src/kernels.c)
+set_target_properties(kernels.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+add_dependencies(kernels.elf vectors)
+target_include_directories(kernels.elf PRIVATE ${CMAKE_BINARY_DIR}/vectors)
+# No fused multiply-add contraction: rustc does not contract either.
+set_source_files_properties(src/kernels.c PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+if(KERNELS_LTO)
+  set_property(TARGET kernels.elf PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+endif()
+
+# --- Phase 3: live demo firmware ---------------------------------------------
+if(TARGET tflm)
+  set(LIVE_BAUD "2000000" CACHE STRING "Baud rate of the live firmware")
+  add_firmware(live src/main_live.cc src/proto.c)
+  set_target_properties(live.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+  add_dependencies(live.elf assets)
+  target_include_directories(live.elf PRIVATE ${ASSETS})
+  target_link_libraries(live.elf PRIVATE tflm)
+  target_compile_definitions(live.elf PRIVATE VCP_BAUD=${LIVE_BAUD}U)
+endif()

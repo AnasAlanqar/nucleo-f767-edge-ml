@@ -8,7 +8,9 @@
 extern "C" {
 #endif
 
+#ifndef VCP_BAUD
 #define VCP_BAUD 921600U
+#endif
 
 #define LED_PORT      GPIOB
 #define LED_GREEN     GPIO_PIN_0
