@@ -10,11 +10,13 @@
 #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
 #include "tensorflow/lite/micro/schema/schema_generated.h"
 
-// Everything stays in DTCM: never cached, so DMA needs no cache maintenance.
 constexpr int kArenaSize = 84 * 1024;
 constexpr uint32_t kRingSize = 4096;
 alignas(16) static uint8_t arena[kArenaSize];
-static uint8_t ring[kRingSize];
+static volatile uint8_t ring[kRingSize];   // filled by USART3_IRQHandler
+static volatile uint32_t ring_head;
+static volatile uint32_t rx_errors;        // overrun, framing, noise, ring full
+static volatile uint32_t ring_tail;
 static uint8_t payload[PROTO_MAX_PAYLOAD];
 
 struct __attribute__((packed)) Result {
@@ -30,19 +32,33 @@ static Stats stats;
 
 static void check(bool ok, const char *what) { if (!ok) fatal(what); }
 
+// Reception is by interrupt, one byte at a time. An earlier DMA version parsed
+// bytes that did not match what was on the wire (see PROGRESS.md).
+extern "C" void USART3_IRQHandler()
+{
+    uint32_t isr = USART3->ISR;
+    if (isr & (USART_ISR_ORE | USART_ISR_FE | USART_ISR_NE)) {
+        USART3->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NCF;
+        rx_errors++;
+    }
+    if (isr & USART_ISR_RXNE) {
+        uint8_t byte = static_cast<uint8_t>(USART3->RDR);
+        uint32_t next = (ring_head + 1) % kRingSize;
+        if (next == ring_tail) {
+            rx_errors++;
+        } else {
+            ring[ring_head] = byte;
+            ring_head = next;
+        }
+    }
+}
+
 static void rx_start()
 {
-    __HAL_RCC_DMA1_CLK_ENABLE();
-    DMA1_Stream1->CR = 0;
-    while (DMA1_Stream1->CR & DMA_SxCR_EN) { }
-    DMA1_Stream1->PAR = reinterpret_cast<uint32_t>(&USART3->RDR);
-    DMA1_Stream1->M0AR = reinterpret_cast<uint32_t>(ring);
-    DMA1_Stream1->NDTR = kRingSize;
-    DMA1_Stream1->CR = (4u << DMA_SxCR_CHSEL_Pos) | DMA_SxCR_MINC | DMA_SxCR_CIRC |
-                       DMA_SxCR_PL_1;
-    DMA1_Stream1->CR |= DMA_SxCR_EN;
     USART3->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NCF;
-    USART3->CR3 |= USART_CR3_DMAR;
+    HAL_NVIC_SetPriority(USART3_IRQn, 1, 0);
+    HAL_NVIC_EnableIRQ(USART3_IRQn);
+    USART3->CR1 |= USART_CR1_RXNEIE;
 }
 
 static void send(uint8_t type, const void *data, uint16_t len)
@@ -76,17 +92,11 @@ int main()
     rx_start();
     printf("READY baud=%lu\r\n", static_cast<unsigned long>(huart3.Init.BaudRate));
 
-    uint32_t tail = 0;
     uint64_t frame_start = 0;
     for (;;) {
-        if (USART3->ISR & (USART_ISR_ORE | USART_ISR_FE | USART_ISR_NE)) {
-            USART3->ICR = USART_ICR_ORECF | USART_ICR_FECF | USART_ICR_NCF;
-            stats.uart_errors++;
-        }
-        uint32_t head = (kRingSize - DMA1_Stream1->NDTR) % kRingSize;
-        while (tail != head) {
-            uint8_t byte = ring[tail];
-            tail = (tail + 1) % kRingSize;
+        while (ring_tail != ring_head) {
+            uint8_t byte = ring[ring_tail];
+            ring_tail = (ring_tail + 1) % kRingSize;
             if (byte == PROTO_SYNC0 && parser.state == 0) frame_start = bench_now();
             proto_event_t ev = proto_feed(&parser, byte, HAL_GetTick());
             if (ev == PROTO_BAD_CRC) { stats.crc_errors++; send_error(PROTO_ERR_CRC); }
@@ -97,6 +107,7 @@ int main()
                 send(MSG_PONG, payload, parser.len);
             } else if (parser.type == MSG_STATS_REQ) {
                 stats.timeouts = parser.timeouts;
+                stats.uart_errors = rx_errors;
                 stats.uptime_ms = HAL_GetTick();
                 stats.sysclk_hz = SystemCoreClock;
                 send(MSG_STATS, &stats, sizeof(stats));
