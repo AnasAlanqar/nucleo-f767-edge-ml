@@ -1,0 +1,23 @@
+language,kernel,variant,opt_level,lto,cycles_min,cycles_median,cycles_max,runs,git,us_median,kernel_code_bytes,flash_image_bytes,output_check
+c,matmul,indexed,-O2,no,955340,955353,955412,101,b200d949,4422.931,80,34960,bit-exact vs numpy
+c,fir,indexed,-O2,no,55583,55583,55638,101,b200d949,257.329,116,34960,bit-exact vs numpy
+c,fft,indexed,-O2,no,30269,30298,30354,101,b200d949,140.269,230,34960,rel_err=1.4e-07 bit-exact across builds
+c,matmul,indexed,-O3,no,953226,953239,953295,101,b200d949,4413.144,80,35784,bit-exact vs numpy
+c,fir,indexed,-O3,no,55583,55583,55640,101,b200d949,257.329,116,35784,bit-exact vs numpy
+c,fft,indexed,-O3,no,30228,30228,30283,101,b200d949,139.944,250,35784,rel_err=1.4e-07 bit-exact across builds
+c,matmul,indexed,-O3,yes,955312,955320,955373,101,b200d949,4422.778,96,35720,bit-exact vs numpy
+c,fir,indexed,-O3,yes,55568,55568,55619,101,b200d949,257.259,124,35720,bit-exact vs numpy
+c,fft,indexed,-O3,yes,29325,29325,29377,101,b200d949,135.764,252,35720,rel_err=1.4e-07 bit-exact across builds
+c,matmul,indexed,-O3 -funroll-loops,no,641756,641808,641809,101,b200d949,2971.333,170,36320,bit-exact vs numpy
+c,fir,indexed,-O3 -funroll-loops,no,41903,41903,41955,101,b200d949,193.995,340,36320,bit-exact vs numpy
+c,fft,indexed,-O3 -funroll-loops,no,25425,25425,25477,101,b200d949,117.708,474,36320,rel_err=1.4e-07 bit-exact across builds
+rust,matmul,indexed,opt-level=2,yes,549619,549619,549619,101,b200d949,2544.532,282,35672,bit-exact vs numpy
+rust,matmul,iterator,opt-level=2,yes,744692,744692,744692,101,b200d949,3447.648,754,35672,bit-exact vs numpy
+rust,fir,indexed,opt-level=2,yes,93582,93582,93582,101,b200d949,433.25,300,35672,bit-exact vs numpy
+rust,fir,iterator,opt-level=2,yes,39595,39595,39595,101,b200d949,183.31,714,35672,bit-exact vs numpy
+rust,fft,indexed,opt-level=2,yes,31543,31544,31544,101,b200d949,146.037,406,35672,rel_err=1.4e-07 bit-exact across builds
+rust,matmul,indexed,opt-level=3,yes,543605,543605,543621,101,b200d949,2516.69,1086,42100,bit-exact vs numpy
+rust,matmul,iterator,opt-level=3,yes,736564,736564,736577,101,b200d949,3410.019,754,42100,bit-exact vs numpy
+rust,fir,indexed,opt-level=3,yes,93582,93582,93584,101,b200d949,433.25,300,42100,bit-exact vs numpy
+rust,fir,iterator,opt-level=3,yes,38577,38577,38587,101,b200d949,178.597,632,42100,bit-exact vs numpy
+rust,fft,indexed,opt-level=3,yes,30125,30125,30126,101,b200d949,139.468,406,42100,rel_err=1.4e-07 bit-exact across builds

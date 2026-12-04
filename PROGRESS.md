@@ -67,6 +67,11 @@ Options:
 3. Keep DMA, move the ring to non-cacheable SRAM and re-test (cheap, but does
    not remove the suspected race).
 
+## Phase 6: C vs Rust (done, gate passed)
+results/bench_c_vs_rust.csv, docs/C_VS_RUST.md, docs/figures/c_vs_rust.png.
+All outputs verified before timing. No overall winner claimed.
+Fixed on the way: Rust builds embedded a stale git hash (rows re-measured).
+
 ## Waiting for you
 1. Person model desktop check: approve installing an older interpreter
    (e.g. tflite-runtime 2.14.0) into host/.venv. Gate 2 is not complete without it.
