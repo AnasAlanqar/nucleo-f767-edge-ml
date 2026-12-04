@@ -1,13 +1,117 @@
-# nucleo-f767-edge-ml
+# Edge AI on the NUCLEO-F767ZI
 
-Measured study of ML on a Cortex-M7 (NUCLEO-F767ZI). Work in progress: see
-[PROGRESS.md](PROGRESS.md). No ML results have been measured yet.
+A measured study of machine learning on an Arm Cortex-M7 (STM32F767ZI at
+216 MHz): TensorFlow Lite Micro with and without CMSIS-NN, the effect of
+caches, optimisation level and memory placement, a Rust (Embassy) port of the
+board support and serial protocol, and a C vs Rust kernel comparison. Every
+number below comes from a run on the board, saved under `results/`.
 
-```sh
-git clone --depth 1 <url> && cd nucleo-f767-edge-ml
-scripts/setup.sh                       # submodules + Python venv
-scripts/flash_c.sh bringup             # build, flash, reset
-host/.venv/bin/python host/monitor.py --reset
+**Status:** the benchmarks, Rust firmware and C vs Rust study are done. The
+live webcam demo is written but **does not work yet** (see Limitations).
+
+```mermaid
+flowchart LR
+  subgraph Host
+    B[run_bench.py / run_kernels.py] --> C[(results/*.csv)]
+    C --> P[plot scripts]
+    T[test_board.py]
+  end
+  subgraph STM32F767ZI
+    M[C firmware: TFLM benchmark, kernels, live]
+    R[Rust firmware: Embassy, protocol, kernels]
+  end
+  B -- "probe-rs (SWD)" --> M
+  B -- "probe-rs (SWD)" --> R
+  M -- "serial CSV" --> B
+  R -- "serial CSV" --> B
+  T <-- "framed serial protocol" --> R
 ```
 
-Toolchain: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md).
+## TensorFlow Lite Micro
+
+Person detection (int8, 96x96) and the sine "hello world" model. Median of 50
+runs, 216 MHz, -O2, both caches on, arena in DTCM:
+
+| model | reference kernels | CMSIS-NN | speedup | arena used |
+|---|---|---|---|---|
+| person | 397.2 ms | 73.1 ms | 5.43x | 82308 B |
+| sine | 4880 cycles | 3338 cycles | 1.46x | 804 B |
+
+Arena size shown is for CMSIS-NN (reference: 82292 B and 708 B).
+
+![kernels and caches](docs/figures/person_kernels_caches.png)
+![optimisation and arena](docs/figures/person_opt_arena.png)
+
+- Both caches on vs both off (person, CMSIS-NN): 253.3 to 73.1 ms.
+- `-Os` instead of `-O2`: 94.7 ms with CMSIS-NN, 1874.6 ms with reference kernels.
+- Arena in AXI SRAM instead of DTCM: 74.3 ms with both caches on; 184.7 vs
+  148.0 ms with only the I-cache on.
+- With reference kernels, D-cache alone was slower (1405 ms) than no cache
+  (969 ms). The cause was not investigated.
+
+All 64 configurations: [table](docs/bench_tflm_table.md),
+`results/bench_tflm.csv`. Reference and CMSIS-NN outputs were identical in
+every configuration. The sine model is within 1 LSB of desktop TensorFlow
+2.21.0.
+
+## C vs Rust
+
+Median cycles; outputs verified before timing:
+
+| kernel | C -O3 | C -O3 -funroll-loops | Rust indexed | Rust iterator |
+|---|---|---|---|---|
+| int8 matmul 64x64 | 953239 | 641808 | 543605 | 736564 |
+| Q15 FIR, 64 taps | 55583 | 41903 | 93582 | 38577 |
+| float FFT, 256 | 30228 | 25425 | 30125 | not built |
+
+Rust is `opt-level=3`, fat LTO. The differences mostly follow loop unrolling
+(GCC vs LLVM defaults) and bounds checks, not the language as such. No winner
+is claimed. Details and disassembly notes: [docs/C_VS_RUST.md](docs/C_VS_RUST.md).
+
+![C vs Rust](docs/figures/c_vs_rust.png)
+
+## Rust firmware
+
+Embassy firmware with LEDs, button, RNG, die temperature and the serial
+protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)). Passes 12 of 12 protocol
+checks including 500 of 500 pings (`results/protocol_rust.csv`).
+
+## Limitations
+- **Live demo not working:** the C live firmware mostly fails to receive from
+  the host (`results/protocol_live.csv`: 11 of 500 pings). Frame rate and
+  latency are not measured. No demo GIF.
+- Person model: not compared against a desktop interpreter (TensorFlow 2.21.0
+  cannot load it). Only two test images; accuracy on a dataset not evaluated.
+- Power and energy: not measured.
+- ST Edge AI / X-CUBE-AI comparison: not done.
+- Ethernet dashboard: not built (no cable); status is served over serial.
+- Rust button task and LED light output: not verified by eye or by hand.
+
+## Reproduce
+Tools first: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md). Board on its ST-LINK USB.
+
+```sh
+git clone <url> nucleo-f767-edge-ml && cd nucleo-f767-edge-ml
+scripts/setup.sh        # submodules, Python venv, TFLM source trees
+scripts/test.sh         # host tests, no board needed
+
+host/.venv/bin/python host/run_bench.py --fresh   # TFLM matrix
+host/.venv/bin/python host/plot_bench.py
+host/.venv/bin/python host/run_kernels.py         # C vs Rust
+host/.venv/bin/python host/plot_kernels.py
+scripts/flash_rust.sh                             # Rust firmware
+host/.venv/bin/python host/test_board.py --name rust
+scripts/flash_c.sh bringup                        # C bring-up self-test
+```
+
+The run scripts overwrite `results/` and flash the board's internal flash.
+
+## Licences
+Project code: MIT ([LICENSE](LICENSE)).
+
+| Third party | Licence |
+|---|---|
+| STM32F7 HAL (submodule) | BSD-3-Clause |
+| CMSIS core and device headers, CMSIS-NN | Apache-2.0 |
+| TensorFlow Lite Micro, models and test images (`models/`) | Apache-2.0 |
+| Rust crates (Embassy, cortex-m, defmt and others) | MIT and/or Apache-2.0, see each crate |

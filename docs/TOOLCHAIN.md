@@ -9,7 +9,7 @@ Host used: Ubuntu 22.04.5, x86_64.
 | CMake / Ninja | 3.22.1 / 1.13.0 | |
 | Python | 3.10.12 | packages pinned in `host/requirements.txt` |
 | STM32CubeF7 | v1.17.4 (HAL `e1446fa`, CMSIS device `2352e88`) | git submodule |
-| Rust | 1.95.0, target `thumbv7em-none-eabihf` | rustup (used from phase 5) |
+| Rust | 1.95.0, target `thumbv7em-none-eabihf` | rustup (`firmware-rust/rust-toolchain.toml`) |
 | ST-LINK firmware | V2J46 (not modified) | on board |
 
 ## Install (user level)
@@ -27,3 +27,5 @@ Serial access needs membership of `dialout`; the probe needs ST-LINK udev rules.
 
 ## Licences of vendored code
 STM32F7 HAL: BSD-3-Clause. CMSIS: Apache-2.0. See the submodule's licence files.
+TensorFlow Lite Micro `c30ea54c` (submodule) and CMSIS-NN `773c0ca`: Apache-2.0.
+Rust crates are pinned in `firmware-rust/Cargo.toml` and `Cargo.lock`.

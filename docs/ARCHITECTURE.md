@@ -28,3 +28,12 @@ benchmarks measure the cache without ART mixed in.
 - DWT vs SysTick: same clock source, so it checks configuration only.
 - TIM5 capture of the LSE crystal: independent on-chip reference.
 - `host/check_clock.py`: board tick vs laptop clock over serial.
+
+## Firmware targets
+| Target | Purpose |
+|---|---|
+| `bringup` | self-tests |
+| `bench_sine`, `bench_person` | TFLM timing (`host/run_bench.py`) |
+| `kernels` (C and Rust) | C vs Rust (`host/run_kernels.py`) |
+| `live` | webcam demo; reception currently fails (PROGRESS.md) |
+| `firmware-rust` main | Embassy bring-up and protocol |
