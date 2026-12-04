@@ -35,5 +35,5 @@ benchmarks measure the cache without ART mixed in.
 | `bringup` | self-tests |
 | `bench_sine`, `bench_person` | TFLM timing (`host/run_bench.py`) |
 | `kernels` (C and Rust) | C vs Rust (`host/run_kernels.py`) |
-| `live` | webcam demo; reception currently fails (PROGRESS.md) |
+| `live` | webcam demo; USART interrupt reception, 2 Mbaud |
 | `firmware-rust` main | Embassy bring-up and protocol |

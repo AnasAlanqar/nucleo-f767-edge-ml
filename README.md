@@ -6,8 +6,8 @@ caches, optimisation level and memory placement, a Rust (Embassy) port of the
 board support and serial protocol, and a C vs Rust kernel comparison. Every
 number below comes from a run on the board, saved under `results/`.
 
-**Status:** the benchmarks, Rust firmware and C vs Rust study are done. The
-live webcam demo is written but **does not work yet** (see Limitations).
+**Status:** benchmarks, live webcam demo, Rust firmware and C vs Rust study are
+done. Open items are under Limitations.
 
 ```mermaid
 flowchart LR
@@ -15,6 +15,7 @@ flowchart LR
     B[run_bench.py / run_kernels.py] --> C[(results/*.csv)]
     C --> P[plot scripts]
     T[test_board.py]
+    W[webcam + live_demo.py]
   end
   subgraph STM32F767ZI
     M[C firmware: TFLM benchmark, kernels, live]
@@ -25,6 +26,7 @@ flowchart LR
   M -- "serial CSV" --> B
   R -- "serial CSV" --> B
   T <-- "framed serial protocol" --> R
+  W <-- "96x96 frames / scores, 2 Mbaud" --> M
 ```
 
 ## TensorFlow Lite Micro
@@ -54,6 +56,30 @@ All 64 configurations: [table](docs/bench_tflm_table.md),
 every configuration. The sine model is within 1 LSB of desktop TensorFlow
 2.21.0.
 
+## Live demo
+The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
+2 Mbaud; the board returns the scores and lights green (person) or red.
+300 s run, 1484 frames, 1484 results, no errors, 4.95 FPS
+(`results/live_latency.csv`):
+
+| stage | median | p95 |
+|---|---|---|
+| frame transfer (measured on the board) | 79.52 ms | 80.25 ms |
+| inference | 73.13 ms | 73.13 ms |
+| rest of round trip | 1.81 ms | 2.32 ms |
+| round trip | 154.45 ms | 155.38 ms |
+| camera capture and resize (host, not in round trip) | 2.08 ms | 2.38 ms |
+
+With every 10th frame deliberately corrupted or truncated, all 25 damaged frames
+were rejected, the other 232 succeeded (`results/live_inject.summary.csv`).
+The transfer takes longer than 2 Mbaud line rate would suggest (about 46 ms for
+a frame); the cause was not investigated.
+
+```sh
+scripts/flash_c.sh live
+host/.venv/bin/python host/live_demo.py        # q quits
+```
+
 ## C vs Rust
 
 Median cycles; outputs verified before timing:
@@ -77,9 +103,8 @@ protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)). Passes 12 of 12 protocol
 checks including 500 of 500 pings (`results/protocol_rust.csv`).
 
 ## Limitations
-- **Live demo not working:** the C live firmware mostly fails to receive from
-  the host (`results/protocol_live.csv`: 11 of 500 pings). Frame rate and
-  latency are not measured. No demo GIF.
+- Live demo: frame rate is limited by the serial transfer plus inference
+  (stop and wait). No demo GIF yet. LED colours not verified by eye.
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
   tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.
@@ -102,6 +127,7 @@ host/.venv/bin/python host/run_kernels.py         # C vs Rust
 host/.venv/bin/python host/plot_kernels.py
 scripts/flash_rust.sh                             # Rust firmware
 host/.venv/bin/python host/test_board.py --name rust
+scripts/flash_c.sh live && host/.venv/bin/python host/live_demo.py --headless --seconds 300
 scripts/flash_c.sh bringup                        # C bring-up self-test
 ```
 

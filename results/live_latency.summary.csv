@@ -1,2 +1,2 @@
 seconds,sent,ok,injected,failed_injected,failed_unexpected,fps,host_crc_errors,board_frames_ok,board_crc_errors,board_length_errors,board_type_errors,board_timeouts,board_uart_errors,board_uptime_ms,board_sysclk_hz
-300.1,1486,1486,0,0,0,4.95,0,1486,0,0,0,0,0,301759,216000000
+300.0,1484,1484,0,0,0,4.95,0,1484,0,0,0,0,0,301814,216000000
