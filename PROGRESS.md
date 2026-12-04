@@ -81,9 +81,9 @@ Next: GIF recording and LED check. The board holds the C live firmware.
    as TF 2.21.0; uninstalled again. Next idea, untested: build TFLM's own host
    library and compare with that (a weaker, same-codebase check), or leave it
    "not measured".
-2. Phase 4 (ST Edge AI / X-CUBE-AI): yes or no; needs your ST account.
+2. Phase 4: approved 2026-12-04; waiting for the ST Edge AI download (your ST login).
 3. Live demo with a person in front of the webcam, and the GIF.
 4. Say whether the blue LED toggled and green blinked on the Rust firmware.
 5. Ethernet cable (none yet, so status goes over serial).
-6. Confirm the MIT licence.
-7. GitHub publishing (nothing has been pushed).
+6. MIT licence: confirmed.
+7. GitHub publishing: approved; push once the GIF is in.
