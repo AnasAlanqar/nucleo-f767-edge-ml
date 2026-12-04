@@ -1,9 +1,9 @@
 check,result,detail
-ping_echo,FAIL,11/500
-stats,FAIL,None
+ping_echo,pass,500/500
+stats,pass,"{'frames_ok': 0, 'crc_errors': 0, 'length_errors': 0, 'type_errors': 0, 'timeouts': 0, 'uart_errors': 0, 'uptime_ms': 3656, 'sysclk_hz': 216000000}"
 bad_crc_reported,pass,"(127, b'\x01')"
 recovers_after_bad_crc,pass,
 recovers_after_truncation,pass,
 bad_length_reported,pass,"(127, b'\x02')"
-recovers_after_noise,FAIL,
-error_counters,FAIL,None
+recovers_after_noise,pass,
+error_counters,pass,"{'frames_ok': 0, 'crc_errors': 1, 'length_errors': 1, 'type_errors': 0, 'timeouts': 1, 'uart_errors': 0, 'uptime_ms': 4386, 'sysclk_hz': 216000000}"
