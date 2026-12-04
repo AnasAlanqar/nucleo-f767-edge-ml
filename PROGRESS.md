@@ -44,6 +44,29 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 - Observed, cause not investigated: for person, D-cache on with I-cache off is
   slower than both off with reference kernels (1405 vs 969 ms).
 
+## Phase 3: live demo (STOPPED, gate not passed)
+Live firmware boots; host-to-board messages mostly fail.
+
+Exact result (results/protocol_live.csv, 2 Mbaud):
+`[FAIL] ping_echo 11/500`, `[FAIL] stats None`, `[FAIL] recovers_after_noise`,
+`[FAIL] error_counters None`. Typical bad reply: `a55a7f0100014a35` (ERROR, bad CRC).
+
+Tried:
+- 921600 instead of 2000000 baud: same failure (uart_errors 0 at both).
+- `volatile` receive ring: same failure (reverted).
+- Read the DMA ring over SWD after three 39-byte pings: all bytes exactly as
+  sent, while 2 of the 3 replies were CRC errors.
+
+Hypothesis, NOT verified: the main loop trusts DMA NDTR and reads a ring byte
+before the DMA write has reached DTCM, so it parses a stale byte.
+
+Options:
+1. (recommended) Replace DMA reception with a USART3 RXNE interrupt and ring
+   buffer. Simple; about 1080 CPU cycles per byte available at 2 Mbaud.
+2. Keep DMA, consume only on USART idle-line / DMA half and full events.
+3. Keep DMA, move the ring to non-cacheable SRAM and re-test (cheap, but does
+   not remove the suspected race).
+
 ## Waiting for you
 1. Person model desktop check: approve installing an older interpreter
    (e.g. tflite-runtime 2.14.0) into host/.venv. Gate 2 is not complete without it.
@@ -53,3 +76,4 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 5. Ethernet cable (none yet, so status goes over serial).
 6. Confirm the MIT licence.
 7. GitHub publishing (nothing has been pushed).
+8. Phase 3: pick a fix option above.
