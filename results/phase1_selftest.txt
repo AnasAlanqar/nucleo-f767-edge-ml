@@ -1,0 +1,21 @@
+=== BOOT bringup ===
+sysclk_hz=216000000 hclk_hz=216000000 pclk1_hz=54000000 pclk2_hz=108000000
+flash_wait_states=7 overdrive=1 art=1 prefetch=1
+icache=on dcache=on dwt=running
+uid=39383736-30355109-003B0028 flash_kb=2048
+compiler=gcc 13.3.1 20240614
+flags=-O2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard
+git=1776f076
+dwt_cycles_per_1000_systick_ms=215999949 error_pct=-0.0000
+[PASS] systick_vs_dwt
+sysclk_measured_vs_lse_hz=216006432 error_pct=0.0030
+[PASS] lse_vs_sysclk
+[PASS] leds_readback
+rng=13C848AE 03422BFE F96FE091 DD03FE30
+[PASS] rng
+ts_raw=991 ts_cal1=951 ts_cal2=1198 vdda_v=3.309 die_temp_c=43.8
+[PASS] temperature
+crc32_mpeg2=0376E6E7 expected=0376E6E7
+[PASS] crc
+[PASS] button_idle_low
+SELFTEST DONE. Press the blue USER button: it toggles LD2 (blue).

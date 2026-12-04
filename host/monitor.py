@@ -40,7 +40,10 @@ def main():
     with serial.Serial(args.port, args.baud, timeout=0.2) as ser, log.open("w") as out:
         skipping = False
         if args.reset:
-            ser.reset_input_buffer()
+            # Drain what the ST-LINK buffered while the port was closed.
+            drain_end = time.monotonic() + 1.0
+            while time.monotonic() < drain_end:
+                ser.read(4096)
             subprocess.run(["probe-rs", "reset", "--chip", CHIP], check=True)
             skipping = True
         start = time.monotonic()
