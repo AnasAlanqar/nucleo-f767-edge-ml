@@ -145,7 +145,8 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 
 ## Limitations
 - Live demo: frame rate is limited by the serial transfer plus inference
-  (stop and wait). LED colours not verified by eye.
+  (stop and wait).
+  Green/red LEDs checked by eye on the recorded-video demo (2026-12-05).
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
   tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.

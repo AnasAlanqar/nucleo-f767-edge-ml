@@ -44,7 +44,7 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 - Observed, cause not investigated: for person, D-cache on with I-cache off is
   slower than both off with reference kernels (1405 vs 969 ms).
 
-## Phase 3: live demo (gate passed; LED check pending)
+## Phase 3: live demo (gate passed; LEDs confirmed by eye 2026-12-05)
 - Fix chosen by you: USART interrupt reception instead of DMA. The DMA failure
   went away; its root cause was not proven.
 - results/protocol_live.csv 8/8, 500/500 pings at 2 Mbaud.
@@ -73,7 +73,7 @@ README written. Fresh local clone: setup.sh, all C targets (both kernel sets),
 Rust release build and 26 host tests pass. README TFLM figures re-checked
 against the CSV. Not re-run from the fresh clone: anything on the board.
 
-Next: LED check. The board holds the C live firmware.
+The board holds the C live firmware.
 
 ## Phase 4: ST Edge AI (done)
 results/bench_stai.csv, 8 configurations: person 53.76 ms (TFLM 73.14 ms),
@@ -98,4 +98,4 @@ Your choice: recorded video now, webcam later if needed. GIF made with
 results/video_demo.csv: 223/223 results, 4.48 FPS.
 
 Published publicly 2026-12-05 with no-reply commit email (old hashes:
-docs/commit-map.txt). Next: confirm LED colours; optional webcam run.
+docs/commit-map.txt). C demo LEDs confirmed by you. Open: Rust LEDs; optional webcam run.
