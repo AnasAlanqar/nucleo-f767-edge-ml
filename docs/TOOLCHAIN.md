@@ -29,3 +29,7 @@ Serial access needs membership of `dialout`; the probe needs ST-LINK udev rules.
 STM32F7 HAL: BSD-3-Clause. CMSIS: Apache-2.0. See the submodule's licence files.
 TensorFlow Lite Micro `c30ea54c` (submodule) and CMSIS-NN `773c0ca`: Apache-2.0.
 Rust crates are pinned in `firmware-rust/Cargo.toml` and `Cargo.lock`.
+
+Optional (phase 4): X-CUBE-AI 10.2.0 pack (ST Edge AI Core 2.2.0), installed with
+STM32CubeMX; default path `~/STM32Cube/Repository/Packs/...`, override with
+`-DXCUBEAI_DIR`. Subject to ST's licence.

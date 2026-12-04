@@ -56,6 +56,25 @@ All 64 configurations: [table](docs/bench_tflm_table.md),
 every configuration. The sine model is within 1 LSB of desktop TensorFlow
 2.21.0.
 
+## ST Edge AI Core vs TensorFlow Lite Micro
+
+Same board, models and test inputs; both caches on, buffers in DTCM, 50 runs.
+ST Edge AI Core 2.2.0 (X-CUBE-AI 10.2.0), `results/bench_stai.csv`; TFLM rows
+are CMSIS-NN at -O2 from `results/bench_tflm.csv`.
+
+| | TFLM + CMSIS-NN | ST Edge AI |
+|---|---|---|
+| person, median inference | 73.14 ms | 53.76 ms (1.36x faster) |
+| person, working memory | 82308 B arena | 41152 B activations |
+| person, flash image | 410192 B | 320980 B |
+| sine, median cycles | 3338 | 2992 |
+
+Outputs are close but not identical: up to 2 LSB from TFLM on the person model
+([59, -59] vs [57, -57] on the no-person image), up to 1 LSB on sine. ST's
+runtime is a precompiled library, so only the application code is -O2. ST's
+library and generated code are not in this repository; `host/run_stai.py`
+generates them from a local X-CUBE-AI install.
+
 ## Live demo
 The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
 2 Mbaud; the board returns the scores and lights green (person) or red.
@@ -108,7 +127,6 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
   tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.
-- ST Edge AI / X-CUBE-AI comparison: not done.
 - Ethernet dashboard: not built (no cable); status is served over serial.
 - Rust LED light output: not verified by eye (button presses are logged in
   `results/phase5_button.txt`).
@@ -123,6 +141,7 @@ scripts/test.sh         # host tests, no board needed
 
 host/.venv/bin/python host/run_bench.py --fresh   # TFLM matrix
 host/.venv/bin/python host/plot_bench.py
+host/.venv/bin/python host/run_stai.py            # needs X-CUBE-AI 10.2.0
 host/.venv/bin/python host/run_kernels.py         # C vs Rust
 host/.venv/bin/python host/plot_kernels.py
 scripts/flash_rust.sh                             # Rust firmware
@@ -141,4 +160,5 @@ Project code: MIT ([LICENSE](LICENSE)).
 | STM32F7 HAL (submodule) | BSD-3-Clause |
 | CMSIS core and device headers, CMSIS-NN | Apache-2.0 |
 | TensorFlow Lite Micro, models and test images (`models/`) | Apache-2.0 |
+| ST Edge AI runtime and generated code (not included) | ST SLA, from your own install |
 | Rust crates (Embassy, cortex-m, defmt and others) | MIT and/or Apache-2.0, see each crate |

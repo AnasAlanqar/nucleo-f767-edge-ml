@@ -1,0 +1,9 @@
+model,kernels,icache,dcache,opt_level,arena_location,arena_used_bytes,flash_bytes,cycles_min,cycles_median,cycles_max,ms_median,runs,git,max_output_diff_vs_tflm
+sine,stedgeai,on,on,-O2,dtcm,64,33036,2992,2992,2992,0.0139,50,0deb600f,1
+sine,stedgeai,on,on,-O2,axi,64,33036,2998,2998,2998,0.0139,50,0deb600f,1
+sine,stedgeai,off,off,-O2,dtcm,64,32940,10360,10360,10563,0.0480,50,0deb600f,1
+sine,stedgeai,off,off,-O2,axi,64,32940,10562,10562,10763,0.0489,50,0deb600f,1
+person,stedgeai,on,on,-O2,dtcm,41152,320980,11612236,11612566,11613031,53.7619,50,0deb600f,2
+person,stedgeai,on,on,-O2,axi,41152,320980,11705103,11707432,11709338,54.2011,50,0deb600f,2
+person,stedgeai,off,off,-O2,dtcm,41152,320852,36040548,36040770,36040989,166.8554,50,0deb600f,2
+person,stedgeai,off,off,-O2,axi,41152,320852,43501999,43502288,43502600,201.3995,50,0deb600f,2

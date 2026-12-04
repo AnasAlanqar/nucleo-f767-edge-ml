@@ -75,13 +75,17 @@ against the CSV. Not re-run from the fresh clone: anything on the board.
 
 Next: GIF recording and LED check. The board holds the C live firmware.
 
+## Phase 4: ST Edge AI (done)
+results/bench_stai.csv, 8 configurations: person 53.76 ms (TFLM 73.14 ms),
+41152 B activations, outputs within 2 LSB of TFLM. Used the X-CUBE-AI 10.2.0
+pack already on this machine; nothing was downloaded or installed.
+
 ## Waiting for you
 1. Person model desktop check: tflite-runtime 2.14.0 (approved, tried) rejects
    the model with the same "quantized_dimension must be in range [0, 1)" error
    as TF 2.21.0; uninstalled again. Next idea, untested: build TFLM's own host
    library and compare with that (a weaker, same-codebase check), or leave it
    "not measured".
-2. Phase 4: approved 2026-12-04; waiting for the ST Edge AI download (your ST login).
 3. Live demo with a person in front of the webcam, and the GIF.
 4. Say whether the blue LED toggled and green blinked on the Rust firmware.
 5. Ethernet cable (none yet, so status goes over serial).
