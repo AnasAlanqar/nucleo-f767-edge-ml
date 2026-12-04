@@ -21,7 +21,7 @@ VEC = ROOT / "bench" / "vectors"
 TC = pathlib.Path(os.environ.get(
     "ARM_TOOLCHAIN_DIR",
     pathlib.Path.home() / ".local/opt/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi")) / "bin"
-C_BUILDS = [("-O2", False), ("-O3", False), ("-O3", True)]
+C_BUILDS = [("-O2", False), ("-O3", False), ("-O3", True), ("-O3 -funroll-loops", False)]
 RUST_BUILDS = [("2", True), ("3", True)]
 
 
@@ -99,14 +99,17 @@ def main():
 
     builds = [("c", o, l) for o, l in C_BUILDS] + [("rust", o, l) for o, l in RUST_BUILDS]
     for lang, opt, lto in builds:
-        name = f"{lang}_O{opt.lstrip('-O')}{'_lto' if lto else ''}"
+        unroll = "-funroll-loops" in opt
+        level = opt.split()[0].lstrip("-O")
+        name = f"{lang}_O{level}{'_lto' if lto else ''}{'_unroll' if unroll else ''}"
         print("==", name, flush=True)
         with (ROOT / "results" / "bench_build.log").open("w") as log:
             if lang == "c":
                 build = ROOT / "firmware-c" / "build" / name
                 sh(["cmake", "-S", ROOT / "firmware-c", "-B", build, "-G", "Ninja",
                     f"-DCMAKE_TOOLCHAIN_FILE={ROOT}/firmware-c/cmake/arm-none-eabi.cmake",
-                    f"-DOPT_LEVEL={opt}", f"-DKERNELS_LTO={'ON' if lto else 'OFF'}"], log)
+                    f"-DOPT_LEVEL={opt.split()[0]}", f"-DKERNELS_LTO={'ON' if lto else 'OFF'}",
+                    f"-DKERNELS_UNROLL={'ON' if unroll else 'OFF'}"], log)
                 sh(["cmake", "--build", build, "--target", "kernels.elf"], log)
                 elf, syms = build / "kernels.elf", c_syms
             else:
