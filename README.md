@@ -85,7 +85,8 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 - Power and energy: not measured.
 - ST Edge AI / X-CUBE-AI comparison: not done.
 - Ethernet dashboard: not built (no cable); status is served over serial.
-- Rust button task and LED light output: not verified by eye or by hand.
+- Rust LED light output: not verified by eye (button presses are logged in
+  `results/phase5_button.txt`).
 
 ## Reproduce
 Tools first: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md). Board on its ST-LINK USB.

@@ -67,11 +67,12 @@ Options:
 3. Keep DMA, move the ring to non-cacheable SRAM and re-test (cheap, but does
    not remove the suspected race).
 
-## Phase 5: Rust (Embassy) firmware (gate passed, button not pressed)
+## Phase 5: Rust (Embassy) firmware (gate passed)
 - results/protocol_rust.csv: 12/12 checks, 500/500 pings at 921600.
 - results/phase5_boot.txt: 216 MHz, DWT 215941118 cycles per timer second.
 - No Ethernet: status data is served over serial (STATUS message).
-- Not verified: button task and LEDs (needs you).
+- Button: 3 presses counted (results/phase5_button.txt, host/watch_button.py).
+- Not verified: LED light output (needs your eyes).
 - The cycle count read 2.2 % low when taken right after reset; correct once
   taken 3 s later. Probably the probe session, not proven.
 - Note for phase 3: this firmware receives by DMA without errors on the same
@@ -98,7 +99,7 @@ The board currently holds the Rust firmware.
    "not measured".
 2. Phase 4 (ST Edge AI / X-CUBE-AI): yes or no; needs your ST account.
 3. Live demo with a person in front of the webcam, and the GIF.
-4. Press the button on the Rust firmware; look at the LEDs.
+4. Say whether the blue LED toggled and green blinked on the Rust firmware.
 5. Ethernet cable (none yet, so status goes over serial).
 6. Confirm the MIT licence.
 7. GitHub publishing (nothing has been pushed).
