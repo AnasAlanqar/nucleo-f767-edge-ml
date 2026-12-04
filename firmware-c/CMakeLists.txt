@@ -127,3 +127,35 @@ if(TARGET tflm)
   target_link_libraries(live.elf PRIVATE tflm)
   target_compile_definitions(live.elf PRIVATE VCP_BAUD=${LIVE_BAUD}U)
 endif()
+
+# --- Phase 4: ST Edge AI (optional) ------------------------------------------
+# Uses a locally installed X-CUBE-AI pack. ST's library and the generated code
+# stay in the build directory: their licence does not allow redistribution.
+set(XCUBEAI_DIR "$ENV{HOME}/STM32Cube/Repository/Packs/STMicroelectronics/X-CUBE-AI/10.2.0"
+    CACHE PATH "X-CUBE-AI pack directory")
+if(EXISTS ${XCUBEAI_DIR}/Utilities/linux/stedgeai AND TARGET assets)
+  foreach(model sine person)
+    string(TOUPPER ${model} MODEL_UPPER)
+    set(TFL ${CMAKE_SOURCE_DIR}/../models/person_detect.tflite)
+    if(model STREQUAL "sine")
+      set(TFL ${CMAKE_SOURCE_DIR}/../models/hello_world_int8.tflite)
+    endif()
+    set(GEN ${CMAKE_BINARY_DIR}/stai/${model})
+    add_custom_command(OUTPUT ${GEN}/net_${model}.c ${GEN}/net_${model}_data.c
+        ${GEN}/net_${model}_data_params.c
+      COMMAND ${XCUBEAI_DIR}/Utilities/linux/stedgeai generate --model ${TFL}
+        --target stm32f7 --name net_${model} --output ${GEN}
+        --workspace ${GEN}/ws --no-report
+      DEPENDS ${TFL})
+    add_firmware(stai_${model} src/main_stai.c ${GEN}/net_${model}.c
+      ${GEN}/net_${model}_data.c ${GEN}/net_${model}_data_params.c)
+    set_target_properties(stai_${model}.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    add_dependencies(stai_${model}.elf assets)
+    target_include_directories(stai_${model}.elf PRIVATE ${GEN}
+      ${CMAKE_BINARY_DIR}/assets ${XCUBEAI_DIR}/Middlewares/ST/AI/Inc)
+    target_link_libraries(stai_${model}.elf PRIVATE
+      ${XCUBEAI_DIR}/Middlewares/ST/AI/Lib/GCC/ARMCortexM7/NetworkRuntime1020_CM7_GCC.a)
+    target_compile_definitions(stai_${model}.elf PRIVATE MODEL_${MODEL_UPPER}
+      ARENA_AXI=$<STREQUAL:${ARENA},axi> OPT_NAME="${OPT_LEVEL}")
+  endforeach()
+endif()
