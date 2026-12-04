@@ -76,6 +76,22 @@ library and generated code are not in this repository; `host/run_stai.py`
 generates them from a local X-CUBE-AI install.
 
 ## Live demo
+![Board scores on a recorded video](docs/figures/live_demo.gif)
+
+The GIF shows the board classifying a **recorded video** played in real time, not
+a webcam (20 s excerpt, 4.5 FPS playback; `results/video_demo.csv` logs the whole
+run: 223 frames sent, 223 results). It includes misses: people who are in view are
+sometimes scored "no person". Accuracy was not measured.
+Video: `people-detection.mp4` from
+[intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped, resized,
+excerpted and annotated here.
+
+```sh
+host/.venv/bin/python host/live_demo.py --video people-detection.mp4 --record /tmp/demo.mp4 --log /tmp/demo.csv
+```
+
+### Webcam run
 The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
 2 Mbaud; the board returns the scores and lights green (person) or red.
 300 s run, 1484 frames, 1484 results, no errors, 4.95 FPS
@@ -123,7 +139,7 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 
 ## Limitations
 - Live demo: frame rate is limited by the serial transfer plus inference
-  (stop and wait). No demo GIF yet. LED colours not verified by eye.
+  (stop and wait). LED colours not verified by eye.
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
   tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.
@@ -157,6 +173,7 @@ Project code: MIT ([LICENSE](LICENSE)).
 
 | Third party | Licence |
 |---|---|
+| Demo GIF footage (Intel IoT DevKit sample videos) | CC BY 4.0 |
 | STM32F7 HAL (submodule) | BSD-3-Clause |
 | CMSIS core and device headers, CMSIS-NN | Apache-2.0 |
 | TensorFlow Lite Micro, models and test images (`models/`) | Apache-2.0 |

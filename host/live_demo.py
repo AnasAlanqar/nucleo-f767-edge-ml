@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Webcam -> board person detection -> live view and latency log.
+"""Webcam (or video file) -> board person detection -> live view and latency log.
 
 Frames are sent one at a time (stop and wait). Latency per frame:
   rx_ms        board: first sync byte to last CRC byte (the transfer)
@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--port", default=find_port())
     ap.add_argument("--baud", type=int, default=2000000, help="must match LIVE_BAUD")
     ap.add_argument("--camera", type=int, default=0)
+    ap.add_argument("--video", help="play this file in real time instead of the camera")
     ap.add_argument("--seconds", type=float, help="stop after this long")
     ap.add_argument("--headless", action="store_true", help="no window")
     ap.add_argument("--inject", type=int, default=0, metavar="N",
@@ -48,9 +49,9 @@ def main():
     ap.add_argument("--record", help="write the annotated view to this video file")
     args = ap.parse_args()
 
-    cam = cv2.VideoCapture(args.camera)
+    cam = cv2.VideoCapture(args.video or args.camera)
     if not cam.isOpened():
-        raise SystemExit("cannot open camera")
+        raise SystemExit("cannot open camera or video")
     video = None
     counts = dict(sent=0, ok=0, injected=0, failed_injected=0, failed_unexpected=0)
     rows = []
@@ -64,7 +65,14 @@ def main():
         try:
             while args.seconds is None or time.monotonic() - start < args.seconds:
                 t0 = time.monotonic()
+                if args.video:
+                    # Skip to the frame a camera would be showing now.
+                    due = int((t0 - start) * cam.get(cv2.CAP_PROP_FPS))
+                    while cam.get(cv2.CAP_PROP_POS_FRAMES) < due and cam.grab():
+                        pass
                 ok, frame = cam.read()
+                if not ok and args.video:
+                    break
                 if not ok:
                     raise SystemExit("camera read failed")
                 crop, small = to_model_input(frame)

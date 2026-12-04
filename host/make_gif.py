@@ -8,11 +8,14 @@ from PIL import Image
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("video")
 ap.add_argument("--out", default="docs/figures/live_demo.gif")
+ap.add_argument("--start", type=float, default=0, help="skip this many seconds of playback")
 ap.add_argument("--seconds", type=float, default=12)
 ap.add_argument("--fps", type=float, default=5, help="playback rate, close to the demo's")
 args = ap.parse_args()
 
 cap, frames = cv2.VideoCapture(args.video), []
+for _ in range(int(args.start * args.fps)):
+    cap.grab()
 while len(frames) < args.seconds * args.fps:
     ok, frame = cap.read()
     if not ok:
