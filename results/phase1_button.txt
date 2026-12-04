@@ -1,0 +1,2 @@
+BUTTON press=1 ld2=1
+BUTTON press=2 ld2=0
