@@ -91,6 +91,12 @@ excerpted and annotated here.
 host/.venv/bin/python host/live_demo.py --video people-detection.mp4 --record /tmp/demo.mp4 --log /tmp/demo.csv
 ```
 
+### What detection looks like
+Four frames from the same run, picked to show both successes and a failure; the
+small inset is the 96x96 image the board received.
+
+![Detection examples: three correct results and one miss](docs/figures/detection_examples.png)
+
 ### Webcam run
 The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
 2 Mbaud; the board returns the scores and lights green (person) or red.

@@ -97,5 +97,5 @@ Your choice: recorded video now, webcam later if needed. GIF made with
 `live_demo.py --video` (CC BY 4.0 clip, see README), run in
 results/video_demo.csv: 223/223 results, 4.48 FPS.
 
-Next: confirm LED colours, then publish (approved, nothing pushed yet). Still to
-decide: public or private, and Gmail or no-reply address on commits.
+Published publicly 2026-12-05 with no-reply commit email (old hashes:
+docs/commit-map.txt). Next: confirm LED colours; optional webcam run.
