@@ -1,0 +1,26 @@
+=== BOOT bench_sine ===
+sysclk_hz=216000000 hclk_hz=216000000 pclk1_hz=54000000 pclk2_hz=108000000
+flash_wait_states=7 overdrive=1 art=1 prefetch=1
+icache=on dcache=off dwt=running
+uid=39383736-30355109-003B0028 flash_kb=2048
+compiler=gcc 13.3.1 20240614
+flags=-Os -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard
+git=9d782000
+OUT,sine,0,4
+OUT,sine,1,51
+OUT,sine,2,92
+OUT,sine,3,117
+OUT,sine,4,122
+OUT,sine,5,109
+OUT,sine,6,76
+OUT,sine,7,30
+OUT,sine,8,-17
+OUT,sine,9,-62
+OUT,sine,10,-94
+OUT,sine,11,-124
+OUT,sine,12,-112
+OUT,sine,13,-90
+OUT,sine,14,-53
+OUT,sine,15,-9
+CSV,sine,cmsis_nn,on,off,-Os,axi,804,45736,6891,6935,7009,0.0321,50,9d782000
+DONE

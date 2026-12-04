@@ -1,0 +1,12 @@
+=== BOOT bench_person ===
+sysclk_hz=216000000 hclk_hz=216000000 pclk1_hz=54000000 pclk2_hz=108000000
+flash_wait_states=7 overdrive=1 art=1 prefetch=1
+icache=off dcache=on dwt=running
+uid=39383736-30355109-003B0028 flash_kb=2048
+compiler=gcc 13.3.1 20240614
+flags=-O2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard
+git=9d782000
+OUT,person,0,-113,113
+OUT,person,1,57,-57
+CSV,person,cmsis_nn,off,on,-O2,dtcm,82308,410144,44044455,44044743,44045047,203.9108,50,9d782000
+DONE

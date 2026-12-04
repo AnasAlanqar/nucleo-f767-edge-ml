@@ -1,0 +1,65 @@
+model,kernels,icache,dcache,opt_level,arena_location,arena_used_bytes,flash_bytes,cycles_min,cycles_median,cycles_max,ms_median,runs,git,max_output_diff_vs_desktop,outputs_vs_reference_kernels
+sine,reference,off,off,-O2,dtcm,708,43824,21862,21868,22094,0.1012,50,9d782000,1,identical
+sine,reference,off,off,-O2,axi,708,43824,22145,22151,22386,0.1026,50,9d782000,1,identical
+sine,reference,off,off,-Os,dtcm,708,39304,24228,24228,24418,0.1122,50,9d782000,1,identical
+sine,reference,off,off,-Os,axi,708,39304,24425,24425,24624,0.1131,50,9d782000,1,identical
+sine,reference,off,on,-O2,dtcm,708,43904,20394,20410,20680,0.0945,50,9d782000,1,identical
+sine,reference,off,on,-O2,axi,708,43904,20410,20410,20679,0.0945,50,9d782000,1,identical
+sine,reference,off,on,-Os,dtcm,708,39384,23781,23781,23948,0.1101,50,9d782000,1,identical
+sine,reference,off,on,-Os,axi,708,39384,23781,23781,23948,0.1101,50,9d782000,1,identical
+sine,reference,on,off,-O2,dtcm,708,43872,9261,9273,9396,0.0429,50,9d782000,1,identical
+sine,reference,on,off,-O2,axi,708,43872,11650,11670,11780,0.0540,50,9d782000,1,identical
+sine,reference,on,off,-Os,dtcm,708,39336,12536,12572,12718,0.0582,50,9d782000,1,identical
+sine,reference,on,off,-Os,axi,708,39336,14897,14918,15044,0.0691,50,9d782000,1,identical
+sine,reference,on,on,-O2,dtcm,708,43936,4869,4880,4958,0.0226,50,9d782000,1,identical
+sine,reference,on,on,-O2,axi,708,43936,4877,4883,4963,0.0226,50,9d782000,1,identical
+sine,reference,on,on,-Os,dtcm,708,39416,8155,8199,8226,0.0380,50,9d782000,1,identical
+sine,reference,on,on,-Os,axi,708,39416,8156,8206,8227,0.0380,50,9d782000,1,identical
+sine,cmsis_nn,off,off,-O2,dtcm,804,54832,10811,10811,11069,0.0501,50,9d782000,1,identical
+sine,cmsis_nn,off,off,-O2,axi,804,54832,11274,11274,11500,0.0522,50,9d782000,1,identical
+sine,cmsis_nn,off,off,-Os,dtcm,804,45704,13583,13602,13775,0.0630,50,9d782000,1,identical
+sine,cmsis_nn,off,off,-Os,axi,804,45704,13898,13898,14154,0.0643,50,9d782000,1,identical
+sine,cmsis_nn,off,on,-O2,dtcm,804,54912,9479,9481,9766,0.0439,50,9d782000,1,identical
+sine,cmsis_nn,off,on,-O2,axi,804,54912,9479,9481,9717,0.0439,50,9d782000,1,identical
+sine,cmsis_nn,off,on,-Os,dtcm,804,45784,12009,12009,12162,0.0556,50,9d782000,1,identical
+sine,cmsis_nn,off,on,-Os,axi,804,45784,12009,12009,12159,0.0556,50,9d782000,1,identical
+sine,cmsis_nn,on,off,-O2,dtcm,804,54864,5816,5917,6072,0.0274,50,9d782000,1,identical
+sine,cmsis_nn,on,off,-O2,axi,804,54864,6745,6808,6954,0.0315,50,9d782000,1,identical
+sine,cmsis_nn,on,off,-Os,dtcm,804,45736,6013,6031,6156,0.0279,50,9d782000,1,identical
+sine,cmsis_nn,on,off,-Os,axi,804,45736,6891,6935,7009,0.0321,50,9d782000,1,identical
+sine,cmsis_nn,on,on,-O2,dtcm,804,54944,3328,3338,3500,0.0155,50,9d782000,1,identical
+sine,cmsis_nn,on,on,-O2,axi,804,54944,3317,3331,3378,0.0154,50,9d782000,1,identical
+sine,cmsis_nn,on,on,-Os,dtcm,804,45816,3874,3924,4032,0.0182,50,9d782000,1,identical
+sine,cmsis_nn,on,on,-Os,axi,804,45816,3880,3918,3988,0.0181,50,9d782000,1,identical
+person,reference,off,off,-O2,dtcm,82292,376776,209214564,209215236,209215924,968.5891,50,9d782000,not measured,identical
+person,reference,off,off,-O2,axi,82292,376776,246160530,246161250,246162067,1139.6354,50,9d782000,not measured,identical
+person,reference,off,off,-Os,dtcm,82292,368080,1092073898,1092075404,1092076440,5055.9046,50,9d782000,not measured,identical
+person,reference,off,off,-Os,axi,82292,368080,1125966221,1125967436,1125968820,5212.8122,50,9d782000,not measured,identical
+person,reference,off,on,-O2,dtcm,82292,376856,303555191,303567065,303712431,1405.4031,50,9d782000,not measured,identical
+person,reference,off,on,-O2,axi,82292,376856,303689281,303693706,303698594,1405.9894,50,9d782000,not measured,identical
+person,reference,off,on,-Os,dtcm,82292,368160,1166881328,1166893967,1167055964,5402.2869,50,9d782000,not measured,identical
+person,reference,off,on,-Os,axi,82292,368160,1167016972,1167020736,1167025539,5402.8738,50,9d782000,not measured,identical
+person,reference,on,off,-O2,dtcm,82292,376824,140384524,140384890,140495494,649.9300,50,9d782000,not measured,identical
+person,reference,on,off,-O2,axi,82292,376824,179300152,179300437,179300810,830.0946,50,9d782000,not measured,identical
+person,reference,on,off,-Os,dtcm,82292,368112,459489958,459490444,459491038,2127.2706,50,9d782000,not measured,identical
+person,reference,on,off,-Os,axi,82292,368112,504570219,504570553,504570844,2335.9748,50,9d782000,not measured,identical
+person,reference,on,on,-O2,dtcm,82292,376888,85772595,85791753,85807360,397.1840,50,9d782000,not measured,identical
+person,reference,on,on,-O2,axi,82292,376888,85919595,85934018,85949173,397.8427,50,9d782000,not measured,identical
+person,reference,on,on,-Os,dtcm,82292,368192,404889128,404921757,405185592,1874.6378,50,9d782000,not measured,identical
+person,reference,on,on,-Os,axi,82292,368192,405145231,405157167,405170201,1875.7276,50,9d782000,not measured,identical
+person,cmsis_nn,off,off,-O2,dtcm,82308,410080,54723099,54723572,54724037,253.3499,50,9d782000,not measured,identical
+person,cmsis_nn,off,off,-O2,axi,82308,410080,57288382,57289108,57289690,265.2274,50,9d782000,not measured,identical
+person,cmsis_nn,off,off,-Os,dtcm,82308,400728,63392224,63392634,63392987,293.4844,50,9d782000,not measured,identical
+person,cmsis_nn,off,off,-Os,axi,82308,400728,66447574,66448056,66448435,307.6299,50,9d782000,not measured,identical
+person,cmsis_nn,off,on,-O2,dtcm,82308,410144,44044455,44044743,44045047,203.9108,50,9d782000,not measured,identical
+person,cmsis_nn,off,on,-O2,axi,82308,410144,44100626,44101583,44102704,204.1740,50,9d782000,not measured,identical
+person,cmsis_nn,off,on,-Os,dtcm,82308,400808,49761860,49762208,49762621,230.3806,50,9d782000,not measured,identical
+person,cmsis_nn,off,on,-Os,axi,82308,400808,49826551,49827634,49829104,230.6835,50,9d782000,not measured,identical
+person,cmsis_nn,on,off,-O2,dtcm,82308,410112,31974985,31975298,31975612,148.0338,50,9d782000,not measured,identical
+person,cmsis_nn,on,off,-O2,axi,82308,410112,39893874,39894324,39894819,184.6959,50,9d782000,not measured,identical
+person,cmsis_nn,on,off,-Os,dtcm,82308,400760,36494260,36494647,36495073,168.9567,50,9d782000,not measured,identical
+person,cmsis_nn,on,off,-Os,axi,82308,400760,44360963,44361438,44362156,205.3770,50,9d782000,not measured,identical
+person,cmsis_nn,on,on,-O2,dtcm,82308,410192,15796336,15797282,15797976,73.1356,50,9d782000,not measured,identical
+person,cmsis_nn,on,on,-O2,axi,82308,410192,16035547,16039627,16043929,74.2575,50,9d782000,not measured,identical
+person,cmsis_nn,on,on,-Os,dtcm,82308,400840,20449266,20449790,20450500,94.6750,50,9d782000,not measured,identical
+person,cmsis_nn,on,on,-Os,axi,82308,400840,20602483,20606384,20609670,95.3999,50,9d782000,not measured,identical

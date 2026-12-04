@@ -20,4 +20,36 @@ Open:
   probable debugger disturbance, not proven.
 - Linker warns about an RWX LOAD segment (harmless, not yet silenced).
 
-Next: phase 2 (TFLite Micro, benchmarks).
+## Phase 2: TFLite Micro benchmarks (matrix done, one check pending)
+All 64 configurations ran on the board, N=50 each, git 9d78200
+(results/bench_tflm.csv, raw logs in results/bench_logs/).
+
+Correctness:
+- CMSIS-NN and reference kernels give identical outputs in every configuration.
+- sine: within 1 LSB of desktop TensorFlow 2.21.0.
+- person: person image [-113, 113], no-person image [57, -57] ([no, yes]).
+- person vs desktop: NOT MEASURED (TF 2.21.0 rejects the upstream model).
+
+Median speedups (-O2, caches on, arena in DTCM unless stated):
+
+| comparison | sine | person |
+|---|---|---|
+| CMSIS-NN over reference | 1.46x (4880 to 3338 cycles) | 5.43x (397.2 to 73.1 ms) |
+| both caches on vs off, CMSIS-NN | 3.24x | 3.46x |
+| -O2 vs -Os, CMSIS-NN | 1.18x | 1.29x |
+| -O2 vs -Os, reference | 1.68x | 4.72x |
+
+- Arena in AXI SRAM vs DTCM (person, CMSIS-NN, -O2): +1.5 % with both caches
+  on, +24.8 % with I-cache on and D-cache off.
+- Observed, cause not investigated: for person, D-cache on with I-cache off is
+  slower than both off with reference kernels (1405 vs 969 ms).
+
+## Waiting for you
+1. Person model desktop check: approve installing an older interpreter
+   (e.g. tflite-runtime 2.14.0) into host/.venv. Gate 2 is not complete without it.
+2. Phase 4 (ST Edge AI / X-CUBE-AI): yes or no; needs your ST account.
+3. Live demo with a person in front of the webcam, and the GIF.
+4. Press the button on the Rust firmware; look at the LEDs.
+5. Ethernet cable (none yet, so status goes over serial).
+6. Confirm the MIT licence.
+7. GitHub publishing (nothing has been pushed).
