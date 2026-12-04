@@ -176,7 +176,9 @@ async fn main(spawner: Spawner) {
     let mut rx = rx.into_ring_buffered(ring);
 
     let c0 = cortex_m::peripheral::DWT::cycle_count();
-    Timer::after_millis(1000).await;
+    // Busy-wait on purpose: CYCCNT stops while the executor sleeps.
+    let start = Instant::now();
+    while start.elapsed().as_millis() < 1000 {}
     let cycles = cortex_m::peripheral::DWT::cycle_count().wrapping_sub(c0);
 
     let mut text = Text { buf: [0; 256], len: 0 };
