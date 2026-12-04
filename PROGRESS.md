@@ -91,8 +91,11 @@ Next: pick the phase 3 fix, then live latency, 5-minute stability, GIF.
 The board currently holds the Rust firmware.
 
 ## Waiting for you
-1. Person model desktop check: approve installing an older interpreter
-   (e.g. tflite-runtime 2.14.0) into host/.venv. Gate 2 is not complete without it.
+1. Person model desktop check: tflite-runtime 2.14.0 (approved, tried) rejects
+   the model with the same "quantized_dimension must be in range [0, 1)" error
+   as TF 2.21.0; uninstalled again. Next idea, untested: build TFLM's own host
+   library and compare with that (a weaker, same-codebase check), or leave it
+   "not measured".
 2. Phase 4 (ST Edge AI / X-CUBE-AI): yes or no; needs your ST account.
 3. Live demo with a person in front of the webcam, and the GIF.
 4. Press the button on the Rust firmware; look at the LEDs.

@@ -80,8 +80,8 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 - **Live demo not working:** the C live firmware mostly fails to receive from
   the host (`results/protocol_live.csv`: 11 of 500 pings). Frame rate and
   latency are not measured. No demo GIF.
-- Person model: not compared against a desktop interpreter (TensorFlow 2.21.0
-  cannot load it). Only two test images; accuracy on a dataset not evaluated.
+- Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
+  tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
 - Power and energy: not measured.
 - ST Edge AI / X-CUBE-AI comparison: not done.
 - Ethernet dashboard: not built (no cable); status is served over serial.
