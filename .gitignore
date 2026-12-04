@@ -1,0 +1,10 @@
+build/
+**/target/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.elf
+*.bin
+*.hex
+*.map
