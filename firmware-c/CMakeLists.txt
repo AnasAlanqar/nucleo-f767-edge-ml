@@ -159,3 +159,49 @@ if(EXISTS ${XCUBEAI_DIR}/Utilities/linux/stedgeai AND TARGET assets)
       ARENA_AXI=$<STREQUAL:${ARENA},axi> OPT_NAME="${OPT_LEVEL}")
   endforeach()
 endif()
+
+# --- Own model on ExecuTorch (optional) --------------------------------------
+# Needs the ExecuTorch libraries (scripts/build_executorch.sh) and the exported
+# model (train/export_executorch.py).
+set(ML_DATA "$ENV{HOME}/nucleo-ml-data" CACHE PATH "Data, ExecuTorch source and build")
+set(ET ${ML_DATA}/et-build)
+set(OWN_MODEL "personnet" CACHE STRING "personnet or personnet_small")
+if(EXISTS ${ET}/libexecutorch.a AND EXISTS ${ML_DATA}/${OWN_MODEL}.pte)
+  set(PTE_H ${CMAKE_BINARY_DIR}/et/personnet_pte.h)
+  add_custom_command(OUTPUT ${PTE_H}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/et
+    COMMAND python3 ${CMAKE_SOURCE_DIR}/../train/pte_to_header.py ${ML_DATA}/${OWN_MODEL}.pte ${PTE_H}
+    DEPENDS ${ML_DATA}/${OWN_MODEL}.pte ${CMAKE_SOURCE_DIR}/../train/pte_to_header.py)
+  add_firmware(live_et src/main_live_et.cc src/proto.c ${PTE_H})
+  set_target_properties(live_et.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+  target_include_directories(live_et.elf PRIVATE ${CMAKE_BINARY_DIR}/et ${ML_DATA}
+    ${ML_DATA}/executorch/runtime/core/portable_type/c10)
+  target_compile_definitions(live_et.elf PRIVATE VCP_BAUD=${LIVE_BAUD}U C10_USING_CUSTOM_GENERATED_MACROS)
+  target_compile_options(live_et.elf PRIVATE ${OPT_LEVEL}
+    $<$<COMPILE_LANGUAGE:CXX>:-std=c++17 -fno-rtti -fno-exceptions -fno-threadsafe-statics>)
+  # Operator libraries register themselves from constructors, so keep them whole.
+  target_link_libraries(live_et.elf PRIVATE -Wl,--start-group
+    -Wl,--whole-archive ${ET}/backends/cortex_m/libcortex_m_ops_lib.a -Wl,--no-whole-archive
+    ${ET}/backends/cortex_m/libcortex_m_kernels.a
+    ${ET}/backends/cortex_m/cmsis_nn-build/libcmsis-nn.a
+    ${ET}/kernels/portable/libportable_kernels.a
+    ${ET}/kernels/portable/cpu/util/libkernels_util_all_deps.a
+    ${ET}/libexecutorch.a ${ET}/libexecutorch_core.a -Wl,--end-group)
+endif()
+
+# --- Own model on ST Edge AI (optional) --------------------------------------
+# Needs X-CUBE-AI and train/export_onnx.py. Generated code stays in the build dir.
+if(EXISTS ${XCUBEAI_DIR}/Utilities/linux/stedgeai AND EXISTS ${ML_DATA}/${OWN_MODEL}_int8.onnx)
+  set(GEN ${CMAKE_BINARY_DIR}/stai/own)
+  add_custom_command(OUTPUT ${GEN}/net_own.c ${GEN}/net_own_data.c ${GEN}/net_own_data_params.c
+    COMMAND ${XCUBEAI_DIR}/Utilities/linux/stedgeai generate --model ${ML_DATA}/${OWN_MODEL}_int8.onnx
+      --target stm32f7 --name net_own --output ${GEN} --workspace ${GEN}/ws --no-report
+    DEPENDS ${ML_DATA}/${OWN_MODEL}_int8.onnx)
+  add_firmware(live_stai src/main_live_stai.cc src/proto.c ${GEN}/net_own.c
+    ${GEN}/net_own_data.c ${GEN}/net_own_data_params.c)
+  set_target_properties(live_stai.elf PROPERTIES EXCLUDE_FROM_ALL TRUE)
+  target_include_directories(live_stai.elf PRIVATE ${GEN} ${XCUBEAI_DIR}/Middlewares/ST/AI/Inc)
+  target_link_libraries(live_stai.elf PRIVATE
+    ${XCUBEAI_DIR}/Middlewares/ST/AI/Lib/GCC/ARMCortexM7/NetworkRuntime1020_CM7_GCC.a)
+  target_compile_definitions(live_stai.elf PRIVATE VCP_BAUD=${LIVE_BAUD}U)
+endif()

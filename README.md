@@ -6,8 +6,8 @@ caches, optimisation level and memory placement, a Rust (Embassy) port of the
 board support and serial protocol, and a C vs Rust kernel comparison. Every
 number below comes from a run on the board, saved under `results/`.
 
-**Status:** benchmarks, live webcam demo, Rust firmware and C vs Rust study are
-done. Open items are under Limitations.
+**Status:** benchmarks, live demo, Rust firmware, C vs Rust study and our own
+TinyML person detector are done. Open items are under Limitations.
 
 ```mermaid
 flowchart LR
@@ -121,6 +121,23 @@ scripts/flash_c.sh live
 host/.venv/bin/python host/live_demo.py        # q quits
 ```
 
+## Our own person detector
+![New model on the recorded video](docs/figures/own_model_demo.gif)
+
+Trained on 100,000 COCO images, int8, then every one of 5,000 held-out images was
+run on the board:
+
+| on the NUCLEO | accuracy | inference |
+|---|---|---|
+| stock model, TFLite Micro + CMSIS-NN | 78.3 % | 73.1 ms |
+| **our small model, ST Edge AI** | **83.4 %** | **65.1 ms** |
+| our larger model, ST Edge AI | 84.2 % | 76.5 ms |
+| our small model, ExecuTorch (Arm Cortex-M backend, beta) | 83.6 % | 110.0 ms |
+
+It is not better on every frame. Method, caveats and the problems hit along the
+way: [docs/OWN_MODEL.md](docs/OWN_MODEL.md). Footage: Intel sample video, CC BY 4.0
+(credit above).
+
 ## C vs Rust
 
 Median cycles; outputs verified before timing:
@@ -148,7 +165,8 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
   (stop and wait).
   Green/red LEDs checked by eye on the recorded-video demo (2026-12-05).
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
-  tflite-runtime 2.14.0 both reject it). Only two test images; accuracy on a dataset not evaluated.
+  tflite-runtime 2.14.0 both reject it). Only two test images; dataset accuracy measured on the
+  board is under "Our own person detector".
 - Power and energy: not measured.
 - Ethernet dashboard: not built (no cable); status is served over serial.
 - Rust LEDs were checked by eye (not logged); button presses are logged in
@@ -181,6 +199,8 @@ Project code: MIT ([LICENSE](LICENSE)).
 | Third party | Licence |
 |---|---|
 | Demo GIF footage (Intel IoT DevKit sample videos) | CC BY 4.0 |
+| COCO images and annotations (training and test; not included) | see cocodataset.org terms |
+| ExecuTorch (built locally, not included) | BSD-3-Clause |
 | STM32F7 HAL (submodule) | BSD-3-Clause |
 | CMSIS core and device headers, CMSIS-NN | Apache-2.0 |
 | TensorFlow Lite Micro, models and test images (`models/`) | Apache-2.0 |

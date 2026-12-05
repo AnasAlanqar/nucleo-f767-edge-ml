@@ -99,3 +99,9 @@ results/video_demo.csv: 223/223 results, 4.48 FPS.
 
 Published publicly 2026-12-05 with no-reply commit email (old hashes:
 docs/commit-map.txt). C demo LEDs confirmed by you. Rust LEDs confirmed too. Open: optional webcam run.
+
+## 2026-12-05: own person detector (done)
+See docs/OWN_MODEL.md. personnet_small + ST Edge AI: 83.4 % and 65.1 ms vs the
+stock 78.3 % and 73.1 ms, measured on the board over 5,000 images.
+Open: why ExecuTorch is slower; the board currently holds that small ST firmware.
+Next project: TinyGo on the F767ZI. Optional: Flutter front end.
