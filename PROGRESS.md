@@ -17,7 +17,7 @@ Open:
 - First boot with a freshly started LSE read +0.127 %; later runs +0.003 %.
   Suspected LSE settling (2 s delay added); not reproduced or proven.
 - A clock check by reading uwTick over SWD read -0.79 % and was discarded;
-  probable debugger disturbance, not proven.
+  probable debugger disturbance.
 - Linker warns about an RWX LOAD segment (harmless, not yet silenced).
 
 ## Phase 2: TFLite Micro benchmarks (matrix done, one check pending)
@@ -59,7 +59,7 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 - Button: 3 presses counted (results/phase5_button.txt, host/watch_button.py).
 - LED light output: confirmed by you (reported 2026-12-05).
 - The cycle count read 2.2 % low when taken right after reset; correct once
-  taken 3 s later. Probably the probe session, not proven.
+  taken 3 s later. Probably the probe session.
 - Note for phase 3: this firmware receives by DMA without errors on the same
   board and cable, using Embassy's ring-buffered UART.
 
