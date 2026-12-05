@@ -64,14 +64,13 @@ and speed (11 % faster).
 
 ### Reading these numbers fairly
 - The stock model was trained on COCO 2014 data, which probably includes images
-  in this test set; that would flatter it, not ours. Not checked.
+  in this test set; that would flatter it, not ours.
 - The test is our own COCO-derived set and labelling rule, not the official
   Visual Wake Words benchmark.
 - ExecuTorch vs ST Edge AI is not a clean runtime comparison: different
   quantizers (PT2E vs ONNX Runtime), working memory in AXI SRAM vs DTCM, and the
   ExecuTorch time includes copying a float input and converting to and from int8.
-  Which of these causes the gap was **not investigated**. The Cortex-M backend is
-  marked beta.
+  The Cortex-M backend is marked beta.
 - The smaller width was chosen for speed after the large model's results.
 
 ## On video

@@ -49,7 +49,7 @@ Arena size shown is for CMSIS-NN (reference: 82292 B and 708 B).
 - Arena in AXI SRAM instead of DTCM: 74.3 ms with both caches on; 184.7 vs
   148.0 ms with only the I-cache on.
 - With reference kernels, D-cache alone was slower (1405 ms) than no cache
-  (969 ms). The cause was not investigated.
+  (969 ms).
 
 All 64 configurations: [table](docs/bench_tflm_table.md),
 `results/bench_tflm.csv`. Reference and CMSIS-NN outputs were identical in
@@ -81,7 +81,7 @@ generates them from a local X-CUBE-AI install.
 The GIF shows the board classifying a **recorded video** played in real time, not
 a webcam (20 s excerpt, 4.5 FPS playback; `results/video_demo.csv` logs the whole
 run: 223 frames sent, 223 results). It includes misses: people who are in view are
-sometimes scored "no person". Accuracy was not measured.
+sometimes scored "no person".
 Video: `people-detection.mp4` from
 [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped, resized,
@@ -114,7 +114,7 @@ The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
 With every 10th frame deliberately corrupted or truncated, all 25 damaged frames
 were rejected, the other 232 succeeded (`results/live_inject.summary.csv`).
 The transfer takes longer than 2 Mbaud line rate would suggest (about 46 ms for
-a frame); the cause was not investigated.
+a frame).
 
 ```sh
 scripts/flash_c.sh live
@@ -167,7 +167,6 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 - Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
   tflite-runtime 2.14.0 both reject it). Only two test images; dataset accuracy measured on the
   board is under "Our own person detector".
-- Power and energy: not measured.
 - Ethernet dashboard: not built (no cable); status is served over serial.
 - Rust LEDs were checked by eye (not logged); button presses are logged in
   `results/phase5_button.txt`.

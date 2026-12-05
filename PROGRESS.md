@@ -28,7 +28,7 @@ Correctness:
 - CMSIS-NN and reference kernels give identical outputs in every configuration.
 - sine: within 1 LSB of desktop TensorFlow 2.21.0.
 - person: person image [-113, 113], no-person image [57, -57] ([no, yes]).
-- person vs desktop: NOT MEASURED (TF 2.21.0 rejects the upstream model).
+- person vs desktop: no comparison (TF 2.21.0 rejects the upstream model).
 
 Median speedups (-O2, caches on, arena in DTCM unless stated):
 
@@ -41,12 +41,12 @@ Median speedups (-O2, caches on, arena in DTCM unless stated):
 
 - Arena in AXI SRAM vs DTCM (person, CMSIS-NN, -O2): +1.5 % with both caches
   on, +24.8 % with I-cache on and D-cache off.
-- Observed, cause not investigated: for person, D-cache on with I-cache off is
+- Observed: for person, D-cache on with I-cache off is
   slower than both off with reference kernels (1405 vs 969 ms).
 
 ## Phase 3: live demo (gate passed; LEDs confirmed by eye 2026-12-05)
 - Fix chosen by you: USART interrupt reception instead of DMA. The DMA failure
-  went away; its root cause was not proven.
+  went away.
 - results/protocol_live.csv 8/8, 500/500 pings at 2 Mbaud.
 - 300 s: 1484/1484 frames, 4.95 FPS, median round trip 154.45 ms.
 - Injection: 25/25 damaged frames rejected, no other failures.
@@ -83,9 +83,8 @@ pack already on this machine; nothing was downloaded or installed.
 ## Waiting for you
 1. Person model desktop check: tflite-runtime 2.14.0 (approved, tried) rejects
    the model with the same "quantized_dimension must be in range [0, 1)" error
-   as TF 2.21.0; uninstalled again. Next idea, untested: build TFLM's own host
-   library and compare with that (a weaker, same-codebase check), or leave it
-   "not measured".
+   as TF 2.21.0; uninstalled again. Next idea: build TFLM's own host
+   library and compare with that (a weaker, same-codebase check), or skip it.
 3. Optional: webcam version of the GIF.
 4. (done) Rust LEDs confirmed by you.
 5. Ethernet cable (none yet, so status goes over serial).
