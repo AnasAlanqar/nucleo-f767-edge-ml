@@ -1,0 +1,4 @@
+case,seconds,frames,periods,missed,missed_percent,mean_late_us,max_late_us
+idle,60,0,60061,0,0.0,0.19,2.05
+"busy, control above inference",60,305,60158,0,0.0,0.41,4.4
+"busy, control below inference",60,310,60128,19959,33.19,508.88,65368.36

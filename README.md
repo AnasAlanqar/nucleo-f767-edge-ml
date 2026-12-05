@@ -156,6 +156,12 @@ is claimed. Details and disassembly notes: [docs/C_VS_RUST.md](docs/C_VS_RUST.md
 
 ![C vs Rust](docs/figures/c_vs_rust.png)
 
+## Real-time OS (Zephyr)
+The detector as Zephyr threads: identical scores on all 5,000 images at 65.4 ms.
+A 1 ms control thread misses no periods while detection runs when it has the
+higher priority (worst 4.4 µs late), and 33 % of them when it does not (worst
+65 ms). Details: [docs/ZEPHYR.md](docs/ZEPHYR.md).
+
 ## Go (TinyGo)
 The same kernels in Go, on a board definition added for the F767ZI. With the FPU
 enabled: matmul 559840, FIR 42369, FFT 34809 cycles, outputs verified. Out of the

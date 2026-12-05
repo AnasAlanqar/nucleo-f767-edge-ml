@@ -106,3 +106,7 @@ Next project: TinyGo on the F767ZI. Optional: Flutter front end.
 F767ZI board support added (firmware-go/board/install.py); C/Rust/Go kernels
 compared on the board (docs/GO.md, results/bench_go.csv).
 Next if wanted: LEDs/button demo or the serial protocol in Go; Flutter front end.
+
+## Zephyr (done)
+firmware-zephyr/, docs/ZEPHYR.md, results/zephyr_*.csv. Button switch of the
+control priority: to be tried by hand.
