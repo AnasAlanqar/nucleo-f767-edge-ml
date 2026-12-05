@@ -114,7 +114,9 @@ The laptop sends 96x96 grayscale webcam frames over the ST-LINK serial port at
 With every 10th frame deliberately corrupted or truncated, all 25 damaged frames
 were rejected, the other 232 succeeded (`results/live_inject.summary.csv`).
 The transfer takes longer than 2 Mbaud line rate would suggest (about 46 ms for
-a frame).
+a frame) because the bytes arrive in bursts: timing every byte on the board shows
+about 576 pauses per frame, one per 16 bytes, adding up to 39 ms
+(`results/uart_gaps.csv`). This points to the ST-LINK's USB to serial bridge.
 
 ```sh
 scripts/flash_c.sh live
@@ -164,9 +166,10 @@ checks including 500 of 500 pings (`results/protocol_rust.csv`).
 - Live demo: frame rate is limited by the serial transfer plus inference
   (stop and wait).
   Green/red LEDs checked by eye on the recorded-video demo (2026-12-05).
-- Person model: not compared against a desktop interpreter (TensorFlow 2.21.0 and
-  tflite-runtime 2.14.0 both reject it). Only two test images; dataset accuracy measured on the
-  board is under "Our own person detector".
+- Person model: TensorFlow 2.21.0 and tflite-runtime 2.14.0 reject it, so the
+  desktop check uses a laptop build of TensorFlow Lite Micro (reference kernels,
+  `host/desktop_tflm/compare.py`): identical scores to the board on all 5,000
+  test images (`results/desktop_vs_board_person.csv`).
 - Ethernet dashboard: not built (no cable); status is served over serial.
 - Rust LEDs were checked by eye (not logged); button presses are logged in
   `results/phase5_button.txt`.

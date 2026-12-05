@@ -28,7 +28,8 @@ Correctness:
 - CMSIS-NN and reference kernels give identical outputs in every configuration.
 - sine: within 1 LSB of desktop TensorFlow 2.21.0.
 - person: person image [-113, 113], no-person image [57, -57] ([no, yes]).
-- person vs desktop: no comparison (TF 2.21.0 rejects the upstream model).
+- person vs desktop: laptop build of TFLM, identical on 5,000 images
+  (results/desktop_vs_board_person.csv). TF 2.21.0 rejects the upstream model.
 
 Median speedups (-O2, caches on, arena in DTCM unless stated):
 
@@ -81,10 +82,6 @@ results/bench_stai.csv, 8 configurations: person 53.76 ms (TFLM 73.14 ms),
 pack already on this machine; nothing was downloaded or installed.
 
 ## Waiting for you
-1. Person model desktop check: tflite-runtime 2.14.0 (approved, tried) rejects
-   the model with the same "quantized_dimension must be in range [0, 1)" error
-   as TF 2.21.0; uninstalled again. Next idea: build TFLM's own host
-   library and compare with that (a weaker, same-codebase check), or skip it.
 3. Optional: webcam version of the GIF.
 4. (done) Rust LEDs confirmed by you.
 5. Ethernet cable (none yet, so status goes over serial).

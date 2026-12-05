@@ -63,14 +63,19 @@ Working memory: ST Edge AI 82,304 B of activations (both widths); ExecuTorch
 and speed (11 % faster).
 
 ### Reading these numbers fairly
-- The stock model was trained on COCO 2014 data, which probably includes images
-  in this test set; that would flatter it, not ours.
+- No test image is in the stock model's training split under its published recipe
+  (COCO train2014): all 5,000 are from val2014 (`train/check_overlap.py`).
 - The test is our own COCO-derived set and labelling rule, not the official
   Visual Wake Words benchmark.
 - ExecuTorch vs ST Edge AI is not a clean runtime comparison: different
   quantizers (PT2E vs ONNX Runtime), working memory in AXI SRAM vs DTCM, and the
   ExecuTorch time includes copying a float input and converting to and from int8.
   The Cortex-M backend is marked beta.
+- Where ExecuTorch's time goes (personnet_small, instrumented build,
+  `results/executorch_breakdown.csv`): of 110.0 ms, 63.6 ms is in CMSIS-NN
+  convolution and 35.7 ms in CMSIS-NN depthwise convolution, 10.8 ms is
+  everything else. Moving working memory to DTCM saves only 1.8 ms. The kernels
+  alone take longer than ST Edge AI's whole inference (65.1 ms).
 - The smaller width was chosen for speed after the large model's results.
 
 ## On video
