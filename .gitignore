@@ -14,3 +14,4 @@ results/bench_build.log
 train/.venv*/
 firmware-go/kernels/*.bin
 firmware-go/build/
+firmware-zephyr/build/
