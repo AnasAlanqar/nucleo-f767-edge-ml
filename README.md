@@ -156,6 +156,12 @@ is claimed. Details and disassembly notes: [docs/C_VS_RUST.md](docs/C_VS_RUST.md
 
 ![C vs Rust](docs/figures/c_vs_rust.png)
 
+## Go (TinyGo)
+The same kernels in Go, on a board definition added for the F767ZI. With the FPU
+enabled: matmul 559840, FIR 42369, FFT 34809 cycles, outputs verified. Out of the
+box TinyGo uses software float here, which makes the FFT about 22 times slower.
+Details: [docs/GO.md](docs/GO.md).
+
 ## Rust firmware
 
 Embassy firmware with LEDs, button, RNG, die temperature and the serial

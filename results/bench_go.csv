@@ -1,0 +1,19 @@
+float_math,kernel,opt,bounds_checks,cycles_min,cycles_median,cycles_max,runs,git,us_median,kernel_code_bytes,output_check
+software,matmul,2,on,559840,559840,560011,101,fa36770,2591.852,310,bit-exact vs numpy
+software,fir,2,on,42370,42370,42568,101,fa36770,196.157,398,bit-exact vs numpy
+software,fft,2,on,749918,750830,752459,101,fa36770,3476.065,488,rel_err=1.4e-07 bit-exact across builds
+software,matmul,z,on,1223449,1223770,1223773,101,fa36770,5665.602,96,bit-exact vs numpy
+software,fir,z,on,63264,63264,63588,101,fa36770,292.889,144,bit-exact vs numpy
+software,fft,z,on,742746,744173,750622,101,fa36770,3445.245,400,rel_err=1.4e-07 bit-exact across builds
+software,matmul,2,off,559847,559847,560018,101,fa36770,2591.884,310,bit-exact vs numpy
+software,fir,2,off,42369,42369,42591,101,fa36770,196.153,398,bit-exact vs numpy
+software,fft,2,off,753057,753650,754751,101,fa36770,3489.12,1440,rel_err=1.4e-07 bit-exact across builds
+fpu,matmul,2,on,559840,559840,560010,101,fa36770,2591.852,310,bit-exact vs numpy
+fpu,fir,2,on,42369,42369,42565,101,fa36770,196.153,398,bit-exact vs numpy
+fpu,fft,2,on,34809,34809,35020,101,fa36770,161.153,404,rel_err=1.4e-07 bit-exact across builds
+fpu,matmul,z,on,1223449,1223769,1223772,101,fa36770,5665.597,96,bit-exact vs numpy
+fpu,fir,z,on,63264,63264,63586,101,fa36770,292.889,144,bit-exact vs numpy
+fpu,fft,z,on,37589,37589,37924,101,fa36770,174.023,320,rel_err=1.4e-07 bit-exact across builds
+fpu,matmul,2,off,559846,559846,560017,101,fa36770,2591.88,310,bit-exact vs numpy
+fpu,fir,2,off,42369,42369,42538,101,fa36770,196.153,398,bit-exact vs numpy
+fpu,fft,2,off,28639,28647,28852,101,fa36770,132.625,990,rel_err=1.4e-07 bit-exact across builds

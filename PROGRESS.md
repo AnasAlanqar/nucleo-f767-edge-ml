@@ -101,3 +101,8 @@ See docs/OWN_MODEL.md. personnet_small + ST Edge AI: 83.4 % and 65.1 ms vs the
 stock 78.3 % and 73.1 ms, measured on the board over 5,000 images.
 Open: why ExecuTorch is slower; the board currently holds that small ST firmware.
 Next project: TinyGo on the F767ZI. Optional: Flutter front end.
+
+## TinyGo (done)
+F767ZI board support added (firmware-go/board/install.py); C/Rust/Go kernels
+compared on the board (docs/GO.md, results/bench_go.csv).
+Next if wanted: LEDs/button demo or the serial protocol in Go; Flutter front end.
