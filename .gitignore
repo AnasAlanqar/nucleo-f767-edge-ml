@@ -11,3 +11,4 @@ __pycache__/
 firmware-c/third_party/tflm-gen/
 results/bench_build.log
 !bench/vectors/*.bin
+train/.venv*/
