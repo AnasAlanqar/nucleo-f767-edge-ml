@@ -108,5 +108,5 @@ compared on the board (docs/GO.md, results/bench_go.csv).
 Next if wanted: LEDs/button demo or the serial protocol in Go; Flutter front end.
 
 ## Zephyr (done)
-firmware-zephyr/, docs/ZEPHYR.md, results/zephyr_*.csv. Button switch of the
-control priority: to be tried by hand.
+firmware-zephyr/, docs/ZEPHYR.md, results/zephyr_*.csv. Button toggles the
+control priority and blue LED: confirmed by hand.
